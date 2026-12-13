@@ -11,6 +11,10 @@
   --pk-red:#b3122b;
   --pk-mono:"Courier New",Courier,ui-monospace,monospace;
   --pk-gothic:"PK Gothic","Arial Narrow",Impact,sans-serif;
+  /* how strongly a picture or a background shows the other skin when it flickers. Half strength: full-strength white flashes on a dark page were too much */
+  --pk-ghost:.5;
+  /* the paper veil over a flipped section's own ground. Lower than the pictures, so the type on it stays readable */
+  --pk-veil:.16;
 }
 
 /* ---------- the overlay layer ---------- */
@@ -57,16 +61,22 @@ html{overflow-x:clip}
 .pk-sq--copy .pk-g{-webkit-backdrop-filter:grayscale(1) brightness(1.8);backdrop-filter:grayscale(1) brightness(1.8)}
 .pk-sq--copy .pk-g::before{background:url(../img/pk-noise.png) 0 0/128px 128px;opacity:.38}
 .pk-sq--copy .pk-t{-webkit-backdrop-filter:contrast(30);backdrop-filter:contrast(30)}
-/* over text: the negative, so dark page and pale type become paper and ink */
-.pk-sq--neg .pk-g{-webkit-backdrop-filter:invert(1) grayscale(1) contrast(2.2) sepia(.14);backdrop-filter:invert(1) grayscale(1) contrast(2.2) sepia(.14)}
+/* over text: the negative at half brightness, so a dark page gives a grey scrap with dark type, not a white block */
+.pk-sq--neg .pk-g{-webkit-backdrop-filter:invert(1) grayscale(1) contrast(2.2) brightness(var(--pk-ghost)) sepia(.14);backdrop-filter:invert(1) grayscale(1) contrast(2.2) brightness(var(--pk-ghost)) sepia(.14)}
 .pk-sq--neg .pk-g::before{background:url(../img/pk-speck.png) 0 0/128px 128px;opacity:.28}
 .pk-sq--edge{box-shadow:0 0 0 1px rgba(20,17,16,.5)}
 /* the alternate picture: swapped in whole, or seen through a patch */
-.pk-alt{position:absolute;inset:0;z-index:2;background:var(--pk-paper) 50% 50%/cover no-repeat;pointer-events:none}
-.pk-alt-on{filter:none!important}
-.pk-alt-on::before,.pk-alt-on::after{display:none!important}
+.pk-alt{position:absolute;inset:0;z-index:2;background:var(--pk-paper) 50% 50%/cover no-repeat;pointer-events:none;opacity:var(--pk-ghost)}
+/* the same photograph through the photocopier, as a ghost over the original */
+.pk-xe{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:var(--pk-ghost);-webkit-backdrop-filter:grayscale(1) brightness(var(--pk-br,1.3)) contrast(30);backdrop-filter:grayscale(1) brightness(var(--pk-br,1.3)) contrast(30)}
 .pk-alt-on .frame__over{z-index:3}
 .pk-sq--win{background-color:var(--pk-paper)}
+/* every patch over a picture is a ghost too */
+.pk-sq--soft.pk-sq--win{opacity:var(--pk-ghost)}
+.pk-sq--soft.pk-sq--copy .pk-g{opacity:var(--pk-ghost)}
+.pk-sq--soft .pk-t{display:none}
+.pk-sq--soft.pk-sq--copy .pk-g{-webkit-backdrop-filter:grayscale(1) brightness(1.3) contrast(8);backdrop-filter:grayscale(1) brightness(1.3) contrast(8)}
+.pk-sq--soft.pk-sq--edge{box-shadow:0 0 0 1px rgba(20,17,16,.18)}
 /* thin bars, marker strokes, strips of masking tape */
 .pk-bar--ink{background:var(--pk-ink)}
 .pk-bar--paper{background:var(--pk-paper)}
@@ -79,11 +89,10 @@ html{overflow-x:clip}
 @keyframes pk-jolt{0%{transform:translate(16px,-4px) skewX(-2.6deg)}33%{transform:translate(-11px,-2px) skewX(1.4deg)}66%{transform:translate(5px,-1px) skewX(-.5deg)}100%{transform:none}}
 
 /* ---------- a whole section, flipped ---------- */
+/* the section keeps its own colours: the paper skin is only a faint veil over the ground, and the pictures are ghosts.
+   What changes at full strength is the type: cut-out headlines, word blocks, tape labels, typewritten copy. */
 .is-punk{
-  --lacquer:var(--pk-paper);--cream:var(--pk-ink);--cream-90:var(--pk-ink);--cream-70:rgba(20,17,16,.6);
-  --gold:var(--pk-ink);--gold-55:var(--pk-red);--sky:var(--pk-paper);--wall:#8d8a84;
-  --cherry:var(--pk-red);--cherry-dark:var(--pk-red);
-  background-color:var(--pk-paper)!important;color:var(--pk-ink);
+  background-image:linear-gradient(rgb(246 243 236/var(--pk-veil)),rgb(246 243 236/var(--pk-veil)))!important;
   animation:pk-shake var(--pk-h,1s) steps(1) both;
   clip-path:polygon(0 7px,4% 2px,9% 9px,13% 3px,19% 8px,24% 0,30% 7px,36% 2px,41% 9px,47% 4px,53% 10px,58% 1px,64% 8px,70% 3px,76% 9px,81% 2px,87% 8px,93% 1px,97% 7px,100% 3px,
     100% calc(100% - 6px),96% calc(100% - 1px),91% calc(100% - 8px),85% calc(100% - 2px),79% calc(100% - 9px),73% calc(100% - 3px),67% calc(100% - 8px),61% 100%,55% calc(100% - 7px),49% calc(100% - 2px),43% calc(100% - 9px),37% calc(100% - 3px),31% calc(100% - 8px),25% calc(100% - 1px),19% calc(100% - 7px),13% calc(100% - 2px),7% calc(100% - 9px),3% calc(100% - 3px),0 calc(100% - 7px));
@@ -98,28 +107,18 @@ html{overflow-x:clip}
   93%{transform:translate(-3px,1px) skewX(.8deg)}
   100%{transform:none}
 }
-.is-punk .ink,.is-punk .label--ink{color:var(--pk-ink)}
 .is-punk .rule{background:var(--pk-red);box-shadow:0 1px 0 var(--pk-red),0 -1px 0 var(--pk-red);opacity:1}
 .is-punk a{text-decoration-color:var(--pk-red)}
 
 /* typewritten copy. punk.js pins each block's height and line pitch first, so nothing moves */
-.is-punk .body,.is-punk .lede,.is-punk dd,.is-punk li,.is-punk .serve__recipe,.is-punk .hero__sub{font-family:var(--pk-mono);font-size:.8em;letter-spacing:-.02em;color:var(--pk-ink)}
+.is-punk .body,.is-punk .lede,.is-punk dd,.is-punk li,.is-punk .serve__recipe,.is-punk .hero__sub{font-family:var(--pk-mono);font-size:.8em;letter-spacing:-.02em}
 .is-punk .lede{font-weight:700}
 .is-punk .serve__recipe li,.is-punk .serve__recipe p{font-size:1em}
-.is-punk .hero__sub{background:var(--pk-paper);box-shadow:0 0 0 10px var(--pk-paper),3px 5px 0 10px rgba(0,0,0,.25);transform:rotate(-.6deg)}
+.is-punk .hero__sub{transform:rotate(-.6deg)}
 
-/* photographs through a photocopier: grey, noise, then a hard threshold */
-.is-punk .hero__media,.is-punk .frame__pin,.is-punk .engraving__media,.is-punk .arch,.pk-photo{filter:grayscale(1) brightness(var(--pk-br,1.3)) contrast(30) sepia(.12)}
-.is-punk .hero__media::before,.is-punk .frame__pin::before,.is-punk .engraving__media::before,.is-punk .arch::before,.pk-photo::before{content:"";position:absolute;inset:0;z-index:2;background:url(../img/pk-noise.png) 0 0/128px 128px;opacity:.5;pointer-events:none}
-.is-punk .frame__over,.pk-photo .frame__over{z-index:3}
-.is-punk .hero__media,.hero__media.pk-photo{filter:grayscale(1) brightness(var(--pk-br,2.3)) contrast(30) sepia(.12)}
-.is-punk .engraving__media,.engraving__media.pk-photo{filter:grayscale(1) brightness(var(--pk-br,.92)) contrast(30) sepia(.12)}
-.is-punk .engraving__media::after,.engraving__media.pk-photo::after{display:none}
 .is-punk .arch{transform:rotate(-1.1deg)}
 .is-punk .serve:nth-child(2) .arch{transform:rotate(.9deg)}
-.is-punk .piece img{filter:grayscale(1) contrast(1.7) brightness(1.1)}
-.is-punk.tapestry{background-color:var(--pk-red)!important}
-.is-punk img[src$=".svg"]{filter:invert(1) grayscale(1) contrast(4)!important}
+.is-punk.tapestry{background-image:linear-gradient(rgb(179 18 43/var(--pk-veil)),rgb(179 18 43/var(--pk-veil)))!important}
 
 /* buttons become keys */
 .is-punk .btn{background:var(--pk-paper);color:var(--pk-ink);border:2px solid var(--pk-ink);border-radius:5px;box-shadow:3px 3px 0 var(--pk-ink);font-family:var(--pk-mono);font-weight:700}

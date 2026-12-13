@@ -157,7 +157,7 @@
 
   /* ---- the other set of pictures: diagrams, packaging, outtakes. Fetched late, used only once they have arrived ---- */
   var IMG = (document.currentScript && document.currentScript.src || 'assets/js/punk.js').replace(/js\/punk\.js.*$/, 'img/');
-  // solo: false means only inside a full section flip, where the type over the picture changes colour with it
+  // solo: false means never as a small full-strength patch, because pale type sits over this picture
   var ALT = {
     hero: { file: 'alt-hero.png', px: 0.3, solo: false }, glasses: { file: 'alt-glasses.webp' }, engraving: { file: 'alt-engraving.png' },
     bandA: { file: 'alt-band.png' }, liquid: { file: 'alt-liquid.webp' }, laugh: { file: 'alt-laugh.png' }, hello: { file: 'alt-hello.webp' },
@@ -190,6 +190,14 @@
     el.appendChild(i); el.classList.add('pk-alt-on');
     cleanups.push(function () { i.remove(); el.classList.remove('pk-alt-on'); });
   }
+  // or it is seen faintly through the photocopier
+  function xerox(el) {
+    tone(el);
+    var i = document.createElement('i');
+    i.className = 'pk-xe'; i.setAttribute('aria-hidden', 'true');
+    el.appendChild(i); el.classList.add('pk-alt-on');
+    cleanups.push(function () { i.remove(); el.classList.remove('pk-alt-on'); });
+  }
   function photoAt(cx, cy) {
     var list = all(PHOTOS);
     for (var i = 0; i < list.length; i++) {
@@ -200,14 +208,20 @@
   }
   // a patch of the page: a window onto the other picture, the photocopier, or the negative
   function patch(x, y, w, h, unit, extra) {
-    var c = photoAt(x + w / 2, y + h / 2), a = c && altFor(c);
-    if (a && a.solo !== false && Math.random() < 0.5) {
+    var c = photoAt(x + w / 2, y + h / 2), a = c && altFor(c), copy = c || isPhotoAt(unit, x + w / 2, y + h / 2);
+    // over a picture every patch is a half-strength ghost; over type it is a small grey negative, never a white block
+    if (copy) extra += ' pk-sq--soft';
+    else if (w * h > 26000 && h > 24) {
+      if (w > h * 3) h = Math.min(h, 22);
+      else { w = Math.min(w, 160); h = Math.min(h, 160); }
+    }
+    if (a && (a.solo !== false || extra.indexOf('soft') > 0) && Math.random() < 0.5) {
       var r = c.getBoundingClientRect(), sc = Math.max(r.width / a.w, r.height / a.h), bw = a.w * sc, bh = a.h * sc;
       var b = scrap('pk-sq pk-sq--win' + extra, x, y, w, h, timing(true));
       b.style.background = 'url("' + a.url + '") ' + (r.left + (r.width - bw) * (a.px === undefined ? 0.5 : a.px) - x).toFixed(1) + 'px ' + (r.top + (r.height - bh) * 0.5 - y).toFixed(1) + 'px / ' + bw.toFixed(1) + 'px ' + bh.toFixed(1) + 'px no-repeat';
       return b;
     }
-    return sheets(scrap('pk-sq pk-sq--' + (c || isPhotoAt(unit, x + w / 2, y + h / 2) ? 'copy' : 'neg') + extra, x, y, w, h, timing(true)));
+    return sheets(scrap('pk-sq pk-sq--' + (copy ? 'copy' : 'neg') + extra, x, y, w, h, timing(true)));
   }
   function isPhotoAt(unit, cx, cy) {
     if (unit && unit.matches(PHOTO_UNITS)) return true;
@@ -260,7 +274,7 @@
     all(HEADS, unit).forEach(function (el) { if (onScreen(el.getBoundingClientRect())) cutUp(el, 1, false); });
     all(SUBS, unit).forEach(function (el) { if (onScreen(el.getBoundingClientRect())) blockUp(el, false); });
     all(LABELS, unit).forEach(function (el) { if (onScreen(el.getBoundingClientRect())) tapeUp(el, false); });
-    all(PHOTOS, unit).forEach(function (ph) { var a = altFor(ph); if (a && Math.random() < 0.5) swap(ph, a); else tone(ph); });
+    all(PHOTOS, unit).forEach(function (ph) { var a = altFor(ph); if (a && Math.random() < 0.5) swap(ph, a); else xerox(ph); });
     unit.style.setProperty('--pk-h', H + 'ms');
     unit.classList.add('is-punk');
     cleanups.push(function () {
@@ -328,17 +342,14 @@
     },
     // one photograph alone goes through the photocopier
     photo: function () {
-      var list = visible(PHOTOS).filter(function (el) { return !el.classList.contains('pk-photo') && !el.closest('.is-punk'); });
+      var list = visible(PHOTOS).filter(function (el) { return !el.classList.contains('pk-alt-on') && !el.closest('.is-punk'); });
       var el = choose(list);
       if (!el) return false;
       var r = el.getBoundingClientRect();
       var area = (Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0)) * Math.min(r.width, window.innerWidth) / (window.innerWidth * window.innerHeight);
       if (area > 0.3) { if (!bigOK()) return false; lastBig = Date.now(); }
       var a = altFor(el);
-      if (a && a.solo !== false && Math.random() < 0.55) { swap(el, a); return true; }
-      tone(el);
-      el.classList.add('pk-photo');
-      cleanups.push(function () { el.classList.remove('pk-photo'); });
+      if (a && Math.random() < 0.55) swap(el, a); else xerox(el);
       return true;
     },
     // the fine gold rules go to red marker
@@ -371,11 +382,15 @@
     // a big sheet of the page goes through the copier at once
     slab: function () {
       if (!bigOK()) return false;
+      // only ever over a photograph, where it shows as a ghost
+      var el = choose(visible(PHOTOS));
+      if (!el) return false;
+      var vw = window.innerWidth, vh = window.innerHeight, r = el.getBoundingClientRect();
+      var left = Math.max(r.left, 0), right = Math.min(r.right, vw), top = Math.max(r.top, 64), bottom = Math.min(r.bottom, vh);
+      if (right - left < 120 || bottom - top < 90) return false;
       lastBig = Date.now();
-      var vw = window.innerWidth, vh = window.innerHeight;
-      var w = vw * rnd(0.3, 0.72), h = vh * rnd(0.22, 0.5), x = Math.random() < 0.5 ? pick([0, vw - w]) : rnd(0, vw - w), y = rnd(64, vh - h);
-      var s = patch(x, y, w, h, null, ' pk-sq--edge');
-      s.style.setProperty('--r', rnd(-1.2, 1.2).toFixed(1) + 'deg');
+      var w = Math.min(vw * rnd(0.3, 0.72), right - left), h = Math.min(vh * rnd(0.22, 0.5), bottom - top);
+      patch(left + rnd(0, right - left - w), top + rnd(0, bottom - top - h), w, h, null, ' pk-sq--edge');
       return true;
     },
     // the full treatment
