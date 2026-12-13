@@ -16,7 +16,8 @@
   var SUBS = 'h3';
   var LABELS = '.label:not(ul), ul.label li';
   var COPY = '.body, .lede, dd, li, .serve__recipe > p, .hero__sub';
-  var PHOTOS = '.arch, .frame__pin, .hero__media, .engraving__media';
+  // [data-still] marks a photograph the flip never touches: no copier, no patches, no tape, and its section never jumps or flips
+  var PHOTOS = '.arch:not([data-still]), .frame__pin:not([data-still]), .hero__media, .engraving__media';
   var PHOTO_UNITS = '.hero, .frame, .engraving, .tapestry';
   // cut-out faces: [class, size against the original letter]
   var FACES = [['f1', 0.64], ['f2', 0.76], ['f3', 0.6], ['f4', 0.6], ['f5', 0.58], ['f6', 0.66], ['f7', 0.5], ['f8', 0.6]];
@@ -35,7 +36,7 @@
   }
   function busy(unit) { return unit.contains(document.activeElement) && document.activeElement !== document.body; }
   function visible(sel) {
-    return all(sel).filter(function (el) { return !el.closest('.gate, #pk-layer, #pk-fixed') && onScreen(el.getBoundingClientRect(), 30) && shown(el); });
+    return all(sel).filter(function (el) { return !el.closest('.gate, #pk-layer, #pk-fixed, [data-still]') && onScreen(el.getBoundingClientRect(), 30) && shown(el); });
   }
   // somewhere new: not one of the last few places hit, when there is a choice
   function choose(list) {
@@ -47,9 +48,15 @@
   }
   function units() {
     return all(UNITS).filter(function (u) {
+      if (u.matches('.frame') && u.querySelector('[data-still]')) return false;
       var r = u.getBoundingClientRect();
       return Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) > 90;
     });
+  }
+  function hasStill(u) { return !!u.querySelector('[data-still]'); }
+  function overStill(x, y, w, h) {
+    // a little margin, because scraps jitter by a few pixels
+    return all('[data-still]').some(function (el) { var r = el.getBoundingClientRect(); return x - 10 < r.right && x + w + 10 > r.left && y - 10 < r.bottom && y + h + 10 > r.top; });
   }
   function bigOK() { return Date.now() - lastBig > 2600; }
 
@@ -159,9 +166,8 @@
   var IMG = (document.currentScript && document.currentScript.src || 'assets/js/punk.js').replace(/js\/punk\.js.*$/, 'img/');
   // solo: false means never as a small full-strength patch, because pale type sits over this picture
   var ALT = {
-    hero: { file: 'alt-hero.png', px: 0.3, solo: false }, glasses: { file: 'alt-glasses.webp' }, engraving: { file: 'alt-engraving.png' },
-    bandA: { file: 'alt-band.png' }, liquid: { file: 'alt-liquid.webp' }, laugh: { file: 'alt-laugh.png' }, hello: { file: 'alt-hello.webp' },
-    neat: { file: 'alt-neat.png' }, spritz: { file: 'alt-spritz.webp' }, negroni: { file: 'alt-negroni.png' }, contact: { file: 'alt-contact.webp' }
+    hero: { file: 'alt-hero.png', px: 0.3, solo: false }, engraving: { file: 'alt-engraving.png' },
+    bandA: { file: 'alt-band.png' }, contact: { file: 'alt-contact.webp' }
   };
   function fetchAlts() {
     if (navigator.connection && navigator.connection.saveData) return;
@@ -178,7 +184,7 @@
     var img = el.querySelector('img.is-on') || el.querySelector('img');
     if (!img) return null;
     var name = ((img.currentSrc || img.src || '').split('/').pop() || '').replace(/\.\w+$/, '');
-    var a = ALT[name.indexOf('table-') === 0 ? 'laugh' : name];
+    var a = ALT[name];
     return a && a.ready ? a : null;
   }
   // the whole picture is replaced for the length of the hit
@@ -208,6 +214,7 @@
   }
   // a patch of the page: a window onto the other picture, the photocopier, or the negative
   function patch(x, y, w, h, unit, extra) {
+    if (overStill(x, y, w, h)) return null;
     var c = photoAt(x + w / 2, y + h / 2), a = c && altFor(c), copy = c || isPhotoAt(unit, x + w / 2, y + h / 2);
     // over a picture every patch is a half-strength ghost; over type it is a small grey negative, never a white block
     if (copy) extra += ' pk-sq--soft';
@@ -324,7 +331,7 @@
       for (var i = 0; i < n; i++) {
         var w = vw * rnd(0.18, 1), x = Math.random() < 0.5 ? 0 : rnd(0, vw - w), y = rnd(70, vh - 20);
         if (Math.random() < 0.55) patch(x, y, w, Math.min(rnd(10, 70), vh - y), null, '');
-        else scrap('pk-sq pk-bar pk-bar--' + pick(['ink', 'ink', 'paper', 'red']), x, y, w * rnd(0.3, 1), rnd(3, 18), timing(true));
+        else if (!overStill(x, y, w, 18)) scrap('pk-sq pk-bar pk-bar--' + pick(['ink', 'ink', 'paper', 'red']), x, y, w * rnd(0.3, 1), rnd(3, 18), timing(true));
       }
       return true;
     },
@@ -364,7 +371,7 @@
     },
     // a section jumps a few pixels and settles
     jolt: function () {
-      var u = choose(units().filter(function (x) { return !busy(x) && !x.classList.contains('is-punk'); }));
+      var u = choose(units().filter(function (x) { return !busy(x) && !x.classList.contains('is-punk') && !hasStill(x); }));
       if (!u) return false;
       u.classList.remove('pk-jolt'); void u.offsetWidth; u.classList.add('pk-jolt');
       cleanups.push(function () { u.classList.remove('pk-jolt'); });
@@ -372,10 +379,11 @@
     },
     // a strip of masking tape slapped on a photograph
     tapebit: function () {
-      var el = choose(visible('.arch, .frame__pin, .piece, .engraving__media'));
+      var el = choose(visible('.arch:not([data-still]), .frame__pin:not([data-still]), .piece, .engraving__media'));
       if (!el) return false;
       var r = el.getBoundingClientRect(), w = rnd(70, 130), h = rnd(24, 38);
       var x = Math.max(0, Math.min(window.innerWidth - w, r.left + rnd(0.1, 0.9) * r.width - w / 2)), y = Math.max(70, Math.min(window.innerHeight - h, r.top + rnd(-0.02, 0.3) * r.height));
+      if (overStill(x, y, w, h)) return false;
       scrap('pk-sq pk-tapebit', x, y, w, h, timing(true)).style.setProperty('--r', rnd(-14, 14).toFixed(1) + 'deg');
       return true;
     },
@@ -396,7 +404,7 @@
     // the full treatment
     section: function (only) {
       if (!only && !bigOK()) return false;
-      var free = only ? [only] : units().filter(function (u) { return !busy(u) && !u.classList.contains('is-punk') && recent.indexOf(u) < 0; });
+      var free = (only ? [only] : units().filter(function (u) { return !busy(u) && !u.classList.contains('is-punk') && recent.indexOf(u) < 0; })).filter(function (u) { return !hasStill(u); });
       if (!free.length) return false;
       var u = pick(free);
       recent.push(u); if (recent.length > 6) recent.shift();

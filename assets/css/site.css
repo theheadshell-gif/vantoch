@@ -193,7 +193,7 @@ html:not(.age-ok) body{overflow:hidden}
 
 /* a frame whose photograph travels slower than the page */
 .frame--parallax .frame__pin>img{position:absolute;left:0;top:-13%;height:126%;transform:translate3d(0,var(--fy,0px),0) scale(var(--z,1))}
-.frame__photo--glasses{object-position:46% 50%}
+.frame__photo--heel{object-position:50% 47%}
 
 /* the turning bottle: a small square film that floats over the border between two photographs.
    It drifts down across the border as the page scrolls. */
@@ -234,7 +234,9 @@ html:not(.age-ok) body{overflow:hidden}
 .serve__list{margin-bottom:12px}
 .serve__list li{padding:6px 0;border-bottom:1px solid var(--gold-55)}
 .serve__list li:first-child{border-top:1px solid var(--gold-55)}
-.arch__img--negroni{object-position:38% 50%}
+.arch__img--negroni{object-position:7% 50%}
+.arch__img--neat{object-position:34% 50%}
+.arch__img--spritz{object-position:88% 50%}
 
 /* ---------- Promises ---------- */
 .promises{padding-top:clamp(80px,8.9vw,128px);padding-bottom:clamp(80px,10.5vw,152px)}
@@ -347,6 +349,7 @@ html:not(.age-ok) body{overflow:hidden}
 }
 @media (max-width:699px){
   .engraving__text{position:static;padding-top:28px;padding-bottom:32px}
+  .frame--liquid .frame__over{background:linear-gradient(to top,rgb(15 8 9/.6),rgb(15 8 9/0) 58%)}
   .float__box{--below:calc(var(--s)*.5)}
   .engraving__text h2{font-size:clamp(38px,12vw,60px);white-space:normal;text-wrap:balance}
   .engraving__media{height:auto;aspect-ratio:3/2}
@@ -385,4 +388,4 @@ html:not(.age-ok) body{overflow:hidden}
 }
 
 /* Liquid frame: keep the mint leaf in view at every crop */
-.frame__photo--liquid{object-position:50% 46%}
+.frame__photo--liquid{object-position:68% 50%}
