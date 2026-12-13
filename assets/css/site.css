@@ -198,7 +198,7 @@ html:not(.age-ok) body{overflow:hidden}
 .liquid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding-top:clamp(64px,9.7vw,140px)}
 .liquid__intro .lede{max-width:519px}
 .liquid__intro .body{max-width:495px;margin-top:28px}
-.spec__row{position:relative;display:grid;grid-template-columns:clamp(88px,7.6vw,109px) 1fr;padding:20px 0}
+.spec__row{position:relative;display:grid;grid-template-columns:clamp(124px,10vw,148px) 1fr;padding:20px 0}
 .spec__row .rule{position:absolute;top:0;left:0;right:0}
 .spec__row dt{padding-top:4px}
 .spec__row dd{font-family:var(--serif);font-size:clamp(20px,17.7px + .44vw,24px);line-height:1.333;color:var(--cream)}
