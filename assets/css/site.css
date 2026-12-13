@@ -118,7 +118,8 @@ html:not(.age-ok) body{overflow:hidden}
 .hero__media img{width:100%;height:100%;object-fit:cover;object-position:0 50%;will-change:transform,filter}
 .hero__content{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:clamp(32px,4.4vw,64px)}
 .hero__title .line{display:block}
-.hero__sub{margin-top:clamp(12px,1.5vw,22px);font-family:var(--sans);font-size:clamp(16px,13.6px + .6vw,22px);line-height:1.4;color:var(--cream);max-width:17em;text-wrap:balance}
+.nb{white-space:nowrap}
+.hero__sub{margin-top:clamp(12px,1.5vw,22px);font-family:var(--sans);font-size:clamp(16px,13.6px + .6vw,22px);line-height:1.4;color:var(--cream);max-width:19em;text-wrap:balance}
 .hero__meta{text-align:right;white-space:nowrap}
 .hero__media img{transform:translate3d(0,var(--py,0px),0)}
 .js .hero__media img{filter:blur(14px);scale:1.08;opacity:.6}
