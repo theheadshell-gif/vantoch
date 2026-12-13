@@ -194,6 +194,12 @@ html:not(.age-ok) body{overflow:hidden}
 /* a frame whose photograph travels slower than the page */
 .frame--parallax .frame__pin>img{position:absolute;left:0;top:-13%;height:126%;transform:translate3d(0,var(--fy,0px),0) scale(var(--z,1))}
 .frame__photo--glasses{object-position:46% 50%}
+
+/* the turning bottle: a small square film that floats over the border between two photographs.
+   It drifts down across the border as the page scrolls. */
+.float{position:relative;height:0;z-index:4;pointer-events:none}
+.float__box{--s:clamp(240px,31vw,460px);--below:min(5vw,74px);position:absolute;right:max(var(--pad),calc(50% - 720px + var(--pad)));bottom:calc(-1*var(--below));width:var(--s);height:var(--s);overflow:hidden;background:var(--lacquer);box-shadow:0 30px 60px -24px rgb(15 8 9/.6);transform:translate3d(0,var(--fy,0px),0);will-change:transform;pointer-events:auto}
+.float__box>video{display:block;width:100%;height:100%;object-fit:cover}
 /* shallow window: the whole photograph passes behind it as the window crosses the screen */
 .frame--window .frame__pin{height:clamp(200px,40vw,44svh)}
 .frame--window .frame__pin>img{position:absolute;left:0;top:0;height:auto;min-height:130%;transform:translate3d(0,var(--fy,0px),0)}
@@ -303,6 +309,8 @@ html:not(.age-ok) body{overflow:hidden}
 /* photographs rack into focus as they arrive, and fall soft again once they have gone */
 .js [data-focus]>img{filter:blur(var(--blur));scale:1.05;opacity:.7;transition:filter 2.4s var(--film),scale 2.8s var(--film),opacity 2s var(--film)}
 .js [data-focus].is-sharp>img{filter:none;scale:1;opacity:1}
+.js [data-focus]>video{filter:blur(var(--blur));opacity:.7;transition:filter 2.4s var(--film),opacity 2s var(--film)}
+.js [data-focus].is-sharp>video{filter:none;opacity:1}
 /* a frame that cycles: the next photograph fades in over the last, which leaves only once it is covered */
 .frame--window .frame__pin[data-cycle]>img.is-on{z-index:1}
 .frame--window .frame__pin[data-cycle]>img:not(.is-on){opacity:0;transition:opacity 0s 2s,filter 2.4s var(--film),scale 2.8s var(--film)}
@@ -339,6 +347,7 @@ html:not(.age-ok) body{overflow:hidden}
 }
 @media (max-width:699px){
   .engraving__text{position:static;padding-top:28px;padding-bottom:32px}
+  .float__box{--below:calc(var(--s)*.5)}
   .engraving__text h2{font-size:clamp(38px,12vw,60px);white-space:normal;text-wrap:balance}
   .engraving__media{height:auto;aspect-ratio:3/2}
   .engraving__media img{height:100%;aspect-ratio:auto}
@@ -362,6 +371,8 @@ html:not(.age-ok) body{overflow:hidden}
   .js .wipe .line>span{filter:none;transform:none;opacity:0;transition:opacity 1.2s}
   .js .wipe.in .line>span{opacity:1}
   .js [data-focus]>img{filter:none;scale:1;transition:opacity 1.2s}
+  .js [data-focus]>video{filter:none;transition:opacity 1.2s}
+  .float__box{transform:none}
   .engraving__media img{width:100%;height:100%;aspect-ratio:auto;object-position:50% 0;transform:none}
   .frame__pin>img,.arch>img{transform:none;width:100%}
   .frame--parallax .frame__pin>img{position:static;height:100%}

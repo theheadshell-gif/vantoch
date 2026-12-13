@@ -126,6 +126,17 @@
     })(el);
   });
 
+  /* ---------- The turning bottle ---------- */
+  // Plays only while it is on screen, and stays a still for reduced motion and data saver.
+  $$('video[data-film]').forEach(function (v) {
+    var conn = navigator.connection;
+    if (reduce.matches || (conn && conn.saveData)) return;
+    new IntersectionObserver(function (entries) {
+      if (entries[entries.length - 1].isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else v.pause();
+    }, { rootMargin: '200px 0px' }).observe(v.parentNode);
+  });
+
   /* ---------- A frame that cycles through photographs ---------- */
   $$('[data-cycle]').forEach(function (pin) {
     var imgs = $$('img', pin), i = 0, timer = null;
@@ -233,6 +244,7 @@
   var engravingImg = $('#engraving-img');
   var engravingMedia = engravingImg.parentNode;
   var frames = $$('[data-frame]').map(function (f) { return { el: f, img: $('.frame__pin > img', f), parallax: f.hasAttribute('data-parallax'), win: f.hasAttribute('data-window') }; });
+  var floats = $$('[data-float]').map(function (f) { return { el: f, box: f.firstElementChild }; });
   var drifts = $$('[data-drift]').map(function (a) { return { el: a, img: $('img', a) }; });
   var ticking = false;
 
@@ -312,6 +324,13 @@
       f.img.style.setProperty('--z', (1 + 0.04 * p).toFixed(4));
       // parallax frames: the photograph drifts against the scroll inside its window
       if (f.parallax) f.img.style.setProperty('--fy', ((p - 0.5) * r.height * 0.22).toFixed(1) + 'px');
+    });
+
+    // The floating film travels slower than the page: it starts above the border and settles across it as the border climbs the screen.
+    floats.forEach(function (f) {
+      var r = rectOf(f.el);
+      if (r.top < -800 || r.top > vh + 800) return;
+      f.box.style.setProperty('--fy', (-0.14 * vh * (1 - clamp((vh - r.top) / vh, 0, 1))).toFixed(1) + 'px');
     });
 
     // Arch photographs drift sideways by 4% inside a still window.

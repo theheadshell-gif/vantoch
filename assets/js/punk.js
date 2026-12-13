@@ -453,7 +453,8 @@
   function loop() {
     go();
     var roll = Math.random();
-    setTimeout(loop, roll < 0.28 ? rnd(120, 420) : roll < 0.4 ? H + rnd(2400, 5200) : H * rnd(0.4, 1) + rnd(150, 1900));
+    // mostly a pause of a few seconds, sometimes a long quiet spell, now and then a quick double
+    setTimeout(loop, roll < 0.1 ? rnd(150, 450) : roll < 0.45 ? H + rnd(7000, 14000) : H * rnd(0.6, 1) + rnd(2800, 6400));
   }
   // a fast scroll shakes something loose
   var lastY = window.scrollY, lastT = Date.now(), lastShake = 0;
@@ -462,7 +463,7 @@
     if (dt < 60) return;
     var speed = Math.abs(window.scrollY - lastY) / dt;
     lastY = window.scrollY; lastT = now;
-    if (speed > 2.4 && now - lastShake > 900 && Math.random() < 0.6) { lastShake = now; go(); }
+    if (speed > 2.4 && now - lastShake > 3600 && Math.random() < 0.15) { lastShake = now; go(); }
   }, { passive: true });
 
   // the gothic face is only used here, so it is fetched once the page has settled
