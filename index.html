@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vantoch Griotte · A love song in a sour key</title>
+<meta name="description" content="Vantoch Griotte. Sour cherries steeped in potato vodka, 22% ABV. A Bohemian family recipe from 1878, made again in a London kitchen.">
+<meta property="og:title" content="Vantoch Griotte · A love song in a sour key">
+<meta property="og:description" content="Sour cherry liqueur. Bohemian by geography, bohemian by character. Praha › London.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://vantoch.com/">
+<meta property="og:url" content="https://vantoch.com/">
+<meta property="og:image" content="https://vantoch.com/assets/img/bandA.png">
+<meta name="theme-color" content="#0f0809">
+<link rel="icon" href="assets/img/cap-mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/smooch-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  // Decide before first paint whether the age gate is needed.
+  try { if (localStorage.getItem('vantoch-age') === 'yes') document.documentElement.classList.add('age-ok'); } catch (e) {}
+  document.documentElement.classList.add('js');
+</script>
+</head>
+<body>
+
+<!-- Age gate -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-q">
+  <img class="gate__bg" src="assets/img/gate.png" alt="">
+  <div class="gate__inner">
+    <img class="gate__logo" src="assets/img/logo-gate.svg" width="360" height="268" alt="Original Vantoch Griotte">
+    <p class="gate__q" id="gate-q">Are you of legal drinking age?</p>
+    <div class="gate__btns" id="gate-btns">
+      <button type="button" class="btn btn--solid" id="gate-yes">Yes</button>
+      <button type="button" class="btn btn--line" id="gate-no">No</button>
+    </div>
+    <p class="gate__sorry" id="gate-sorry" hidden>Sorry. You need to be of legal drinking age to come in.</p>
+  </div>
+  <p class="gate__foot label label--muted">Please drink responsibly</p>
+</div>
+
+<div id="site">
+<a class="skip" href="#story">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" aria-label="Vantoch Griotte, back to top">
+    <img src="assets/img/logo-nav.svg" width="96" height="71" alt="">
+  </a>
+  <nav class="nav__links" id="nav-links" aria-label="Sections">
+    <a href="#story" data-nav="story">Story</a>
+    <a href="#liquid" data-nav="liquid">Griotte</a>
+    <a href="#serves" data-nav="serves">Serves</a>
+    <a href="#about" data-nav="about">About</a>
+  </nav>
+  <a class="nav__cta" href="#contact">Get in touch</a>
+  <button class="nav__menu" id="nav-menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero__media"><img src="assets/img/hero.png" alt="A bottle of Vantoch Griotte against a deep red wall" fetchpriority="high"></div>
+    <div class="hero__content wrap">
+      <h1 class="hero__title h-112">
+        <span class="line">A love song</span>
+        <span class="line">in a <em>sour</em> key.</span>
+      </h1>
+      <p class="hero__meta label label--cream">Sour cherry&nbsp; ·&nbsp; 22% ABV&nbsp; ·&nbsp; Praha › London</p>
+    </div>
+  </section>
+
+  <section class="frame frame--parallax" data-frame data-parallax style="--m:.85">
+    <div class="frame__pin" data-focus><img class="frame__photo--glasses" src="assets/img/glasses.jpg" alt="Two Griotte spritzes beside an open bottle of Vantoch Griotte, its cork resting against the glass" loading="lazy"></div>
+  </section>
+
+  <!-- 01 Story -->
+  <section class="story" id="story" data-section="story">
+    <div class="engraving">
+      <div class="engraving__media" data-focus><img id="engraving-img" src="assets/img/engraving.png" alt="Engraving of the Vantoch factory at Nymburk, chimneys smoking" loading="lazy"></div>
+      <div class="engraving__text wrap">
+        <p class="label label--ink">01&nbsp; ·&nbsp; Story</p>
+        <h2 class="h-88 ink">Bohemian by geography,<br class="br-d"> bohemian by <em class="cherry-dark">character</em>.</h2>
+      </div>
+    </div>
+
+    <div class="founded wrap">
+      <p class="founded__year" id="year" aria-label="1878"><span aria-hidden="true">1878</span></p>
+      <div class="founded__story stop" data-reveal style="--d:300ms">
+        <span class="rule"></span>
+        <p class="label founded__note">ZALOŽENO 1878&nbsp; ·&nbsp; FOUNDED IN BOHEMIA</p>
+        <p class="body">The Vantochs were making sour cherry liqueur back in 1878. Artists, charmingly argumentative sorts and wanderers who took recipes across borders and flavour seriously.</p>
+      </div>
+    </div>
+
+    <div class="tapestry" id="tapestry" data-reveal aria-label="From the family archive: labels, posters and photographs">
+      <div class="tap-row tap-row--back" data-speed="0.12" data-dir="1" data-start="-60">
+        <div class="tap-track">
+          <figure class="piece" style="--w:168" data-caption=""><img src="assets/img/t_32.png" alt="Lud. Vantoch Nymburk emblem, založeno 1878" loading="lazy"></figure>
+          <figure class="piece" style="--w:278" data-caption=""><img src="assets/img/t_02.png" alt="Archive photograph of a Vantoch trade stand" loading="lazy"></figure>
+          <figure class="piece" style="--w:65" data-caption=""><img src="assets/img/t_17.png" alt="Liqueur de Griotte label, Gustave Wantoch" loading="lazy"></figure>
+          <figure class="piece" style="--w:296" data-caption=""><img src="assets/img/t_01.png" alt="L.V. Apricot liqueur label, Nymburk" loading="lazy"></figure>
+          <figure class="piece" style="--w:96" data-caption=""><img src="assets/img/t_08.png" alt="Lemona poster" loading="lazy"></figure>
+          <figure class="piece" style="--w:310" data-caption=""><img src="assets/img/t_13.png" alt="Illustration of a shopfront" loading="lazy"></figure>
+          <figure class="piece" style="--w:95" data-caption=""><img src="assets/img/t_28.png" alt="Nuncius advertisement, Lud. Vantoch, Nymburk" loading="lazy"></figure>
+          <figure class="piece" style="--w:72" data-caption=""><img src="assets/img/t_15.png" alt="Višňová label" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="tap-row tap-row--front" data-speed="0.38" data-dir="-1" data-start="-60">
+        <div class="tap-track">
+          <figure class="piece" style="--w:122" data-caption=""><img src="assets/img/t_12.png" alt="Griotte label, Bratří Vantochové" loading="lazy"></figure>
+          <figure class="piece" style="--w:242" data-caption=""><img src="assets/img/t_03.png" alt="Archive photograph of stoppered bottles" loading="lazy"></figure>
+          <figure class="piece" style="--w:108" data-caption=""><img src="assets/img/t_24.png" alt="Vantogrio label" loading="lazy"></figure>
+          <figure class="piece" style="--w:383" data-caption=""><img src="assets/img/t_14.png" alt="Archive photograph of the family premises" loading="lazy"></figure>
+          <figure class="piece" style="--w:110" data-caption=""><img src="assets/img/t_33.png" alt="Stanis. Lawówska label, L.V. Griotte, Louis Vantoch, Nymburk" loading="lazy"></figure>
+          <figure class="piece" style="--w:185" data-caption=""><img src="assets/img/t_16.png" alt="Griotte advertisement, Etablissements Louis Vantoch" loading="lazy"></figure>
+          <figure class="piece" style="--w:114" data-caption=""><img src="assets/img/t_35.png" alt="Naše jedinečná Griotte label, Bratří Vantochové, Praha-Uhříněves" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="tap-row tap-row--third" data-speed="0.22" data-dir="1" data-start="-20">
+        <div class="tap-track">
+          <figure class="piece" style="--w:170" data-caption=""><img src="assets/img/t_18.png" alt="Rum label, Griotte Works Joint Stock Co., Lewis Vantoch, Nymburk" loading="lazy"></figure>
+          <figure class="piece" style="--w:104" data-caption=""><img src="assets/img/t_29.png" alt="Sagavir advertisement, Lud. Vantoch, Nymburk" loading="lazy"></figure>
+          <figure class="piece" style="--w:146" data-caption=""><img src="assets/img/t_09.png" alt="Vantogrio recipe sheet" loading="lazy"></figure>
+          <figure class="piece" style="--w:147" data-caption=""><img src="assets/img/t_07c.png" alt="Griotte Likéry label with cherries" loading="lazy"></figure>
+          <figure class="piece" style="--w:95" data-caption=""><img src="assets/img/t_11.png" alt="Bottle of Nuncius" loading="lazy"></figure>
+          <figure class="piece" style="--w:73" data-caption=""><img src="assets/img/t_20.png" alt="Illustrated bottle of Original Griotte" loading="lazy"></figure>
+          <figure class="piece" style="--w:232" data-caption=""><img src="assets/img/t_06.png" alt="Antique embossed glass bottle" loading="lazy"></figure>
+          <figure class="piece" style="--w:159" data-caption=""><img src="assets/img/t_27.png" alt="Višňový jam label" loading="lazy"></figure>
+          <figure class="piece" style="--w:293" data-caption=""><img src="assets/img/t_04.png" alt="Archive photograph of the distillery floor" loading="lazy"></figure>
+        </div>
+      </div>
+      <p class="tap-caption label" id="tap-caption" aria-live="polite"></p>
+    </div>
+
+    <div class="stops wrap">
+      <div class="stop" data-reveal style="--d:0ms">
+        <span class="rule"></span>
+        <p class="label">1930s&nbsp; ·&nbsp; Prague</p>
+        <p class="body">In the 1930s National Socialism developed a fatal interest in the family. The factory was seized. Few survived. Arnošt, my grandfather, fled Prague and made it to London.</p>
+      </div>
+      <div class="stop" data-reveal style="--d:220ms">
+        <span class="rule"></span>
+        <p class="label">Today&nbsp; ·&nbsp; London</p>
+        <p class="body">Nearly eighty years after the family’s last batch, this bottle comes from a kitchen in the city that took him in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="frame" data-frame style="--m:1">
+    <div class="frame__pin" data-focus><img src="assets/img/bandA.png" alt="Two bottles of Vantoch Griotte, front and back labels" loading="lazy"></div>
+  </section>
+
+  <!-- 02 Liquid -->
+  <section id="liquid" data-section="liquid">
+    <div class="frame frame--liquid" data-frame style="--m:1.3">
+      <div class="frame__pin" data-focus>
+        <img class="frame__photo--liquid" src="assets/img/liquid.jpg" alt="A Griotte spritz in a wine glass, ice and a mint leaf on the surface" loading="lazy">
+        <div class="frame__over wrap">
+          <p class="label label--cream">02&nbsp; ·&nbsp; Liquid</p>
+          <h2 class="h-128 wipe" data-reveal>
+            <span class="line"><span>Sharp first.</span></span>
+            <span class="line"><span>Then dark, ripe <em>cherry</em>.</span></span>
+          </h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="liquid wrap">
+      <div class="liquid__intro" data-reveal>
+        <p class="lede">Sour cherries steeped in potato vodka. A proper sour kick, then dark, ripe fruit.</p>
+        <p class="body">Cherry with an edge, in a bottle worth a second look. Made in a London kitchen, in small numbered batches.</p>
+      </div>
+      <dl class="spec">
+        <div class="spec__row" data-reveal style="--d:0ms"><span class="rule"></span><dt class="label">In it</dt><dd>Sour cherries, King Edward potato vodka, organic cane sugar, vanilla (from the pod)</dd></div>
+        <div class="spec__row" data-reveal style="--d:120ms"><span class="rule"></span><dt class="label">Strength</dt><dd>22% ABV</dd></div>
+        <div class="spec__row" data-reveal style="--d:240ms"><span class="rule"></span><dt class="label">Bottle</dt><dd>200 ml, individually numbered</dd></div>
+        <div class="spec__row" data-reveal style="--d:360ms"><span class="rule"></span><dt class="label">Batch</dt><dd>December 2026</dd></div>
+        <div class="spec__row spec__row--end" data-reveal style="--d:480ms"><span class="rule"></span></div>
+      </dl>
+    </div>
+
+    <div class="promise-band wrap">
+      <span class="rule" data-reveal></span>
+      <div class="promise-band__grid">
+        <div>
+          <h3 class="h-64">You’ll always know what you’re <em class="turn">pouring</em>.</h3>
+        </div>
+        <div class="two-up">
+          <p class="body">We like to leave the world in a better place than we found it, so we’ll always do our best to source the most sustainable and ethical ingredients. Every batch keeps a record of where its cherries and its spirit came from.</p>
+          <p class="body">We taste every batch for bite, strength, sweetness and sourness before it leaves. The next bottle should bite like the one you came back for.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Serves -->
+  <section class="serves" id="serves" data-section="serves">
+    <div class="wrap">
+      <div class="serves__head">
+        <div class="serves__title">
+          <p class="label">03&nbsp; ·&nbsp; Serves</p>
+          <h2 class="h-96">We’ll make it easy to<br class="br-d"> <em class="turn">surprise</em> your guests.</h2>
+        </div>
+        <div class="serves__promise">
+          <p class="body">Pour it cold and neat, start with our spritz, or go your own way. Simple recipes if you’re hosting at home. Specs a bar can cost and repeat if you’re not.</p>
+        </div>
+      </div>
+
+      <div class="serve-grid">
+        <article class="serve" data-reveal style="--d:0ms">
+          <div class="arch" data-drift data-focus><img src="assets/img/neat.png" alt="A hand resting beside a small glass of Griotte on a steel bar" loading="lazy"></div>
+          <p class="label">01</p>
+          <h3 class="serve__name">Cold and neat</h3>
+          <p class="serve__recipe">Sharp on the first sip, dark and ripe on the finish.</p>
+        </article>
+        <article class="serve" data-reveal style="--d:180ms">
+          <div class="arch" data-drift data-focus><img src="assets/img/spritz.png" alt="A Griotte spritz over ice with mint" loading="lazy"></div>
+          <p class="label">02</p>
+          <h3 class="serve__name">Sour cherry spritz</h3>
+          <div class="serve__recipe">
+            <ul class="serve__list">
+              <li>30 ml Vantoch Griotte</li>
+              <li>60 ml chilled brut Champagne</li>
+              <li>30 ml chilled soda water</li>
+              <li>A squeeze of fresh lime</li>
+              <li>A sprig of mint</li>
+            </ul>
+            <p>Fill a wine glass with ice. Add the Griotte and lime, then top with Champagne and soda water. Stir gently once and finish with the mint.</p>
+          </div>
+        </article>
+        <article class="serve" data-reveal style="--d:360ms">
+          <div class="arch" data-drift data-focus><img class="arch__img--negroni" src="assets/img/negroni.jpg" alt="A sour cherry Negroni over a large ice cube with an orange twist, on white linen" loading="lazy"></div>
+          <p class="label">03</p>
+          <h3 class="serve__name">Sour cherry Negroni</h3>
+          <div class="serve__recipe">
+            <ul class="serve__list">
+              <li>17.5 ml Vantoch Griotte</li>
+              <li>7.5 ml Campari</li>
+              <li>7.5 ml dry vermouth</li>
+            </ul>
+            <p>Stir with ice and taste before adding the orange twist. If the cherry comes through but the finish feels soft, add 2.5 ml Campari. That brings you back to my original ratio.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="frame frame--window" data-frame data-window>
+    <div class="frame__pin" data-focus><img src="assets/img/laugh.png" alt="A woman laughing, eyes closed, in a dark bar" loading="lazy"></div>
+  </section>
+
+  <!-- 04 About -->
+  <section class="promises" id="about" data-section="about">
+    <div class="wrap">
+      <h2 class="h-112 words" data-words data-reveal>People who share a table<br class="br-d"> are harder to <em class="cherry">divide</em>.</h2>
+
+      <div class="promises__grid">
+        <div class="promises__list">
+          <div class="promise">
+            <span class="rule" data-reveal></span>
+            <h3 class="h-52">You’ll find us where people are <em class="turn">making things</em>.</h3>
+            <div class="two-up">
+              <p class="body body--s">We’ll turn up in independent bars, shops and arts spaces, wherever people are making things we admire.</p>
+              <p class="body body--s">Every bottle, menu and edition is a commission. The artist gets paid, and the artist gets the credit.</p>
+            </div>
+          </div>
+          <div class="promise">
+            <span class="rule" data-reveal></span>
+            <h3 class="h-52">We’ll back what brings us <em class="turn">together</em>.</h3>
+            <div class="two-up">
+              <p class="body body--s">1% of our profits goes to <a href="https://chooselove.org/" target="_blank" rel="noopener">Choose Love</a>, who get essentials to refugees and displaced people wherever they are needed most.</p>
+              <p class="body body--s">We also work alongside <a href="https://goodmeasure.group" target="_blank" rel="noopener">Good Measure</a>, which measures social health and works to improve it. And we’ll show our working: how much we give and what it pays for.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="frame" data-frame style="--m:.9">
+    <div class="frame__pin" data-focus><img src="assets/img/hug.png" alt="Two people embracing, a hand on a pale denim jacket" loading="lazy"></div>
+  </section>
+
+  <!-- Get in touch -->
+  <section class="contact" id="contact" data-section="contact">
+    <div class="wrap contact__grid">
+      <div class="contact__photo" data-reveal>
+        <div class="arch" data-drift data-focus><img src="assets/img/contact.png" alt="A bottle of Vantoch Griotte on a red surface" loading="lazy"></div>
+      </div>
+      <div class="contact__main">
+        <p class="label">Get in touch</p>
+        <h2 class="h-112">Say <em class="cherry">hello</em>.</h2>
+        <p class="body contact__intro">The December 2026 batch is for sampling only. Leave your details and we’ll tell you when there’s more.</p>
+
+        <form class="form" id="contact-form" name="contact" method="POST" action="https://vantoch.netlify.app/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="form__hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="form__pair">
+            <label class="field"><span class="label">Name</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="field"><span class="label">Email</span><input type="email" name="email" autocomplete="email" required></label>
+          </div>
+          <label class="field field--msg"><span class="label">Message</span><textarea name="message" rows="3"></textarea></label>
+          <button class="btn btn--solid form__send" type="submit">Send</button>
+          <p class="form__error body" id="form-error" role="alert" hidden>That didn’t send. Please try again in a moment.</p>
+        </form>
+        <p class="form__thanks lede" id="form-thanks" role="status" tabindex="-1" hidden>Thank you. We’ll be in touch.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <span class="rule rule--static"></span>
+  <div class="footer__grid">
+    <img class="footer__logo" src="assets/img/logo-footer.svg" width="193" height="144" alt="Original Vantoch Griotte">
+    <ul class="footer__col label">
+      <li class="cream">Praha › London</li>
+      <li><a href="https://www.instagram.com/goodmeasureguild" rel="noopener">Instagram</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+    <ul class="footer__col label">
+      <li class="cream">Please drink responsibly</li>
+      <li>© 2026 Vantoch</li>
+    </ul>
+    <img class="footer__cap" src="assets/img/cap-mark.svg" width="85" height="109" alt="">
+  </div>
+</footer>
+</div>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
