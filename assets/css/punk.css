@@ -20,6 +20,7 @@ html{overflow-x:clip}
 /* scraps over the menu bar, which does not scroll */
 #pk-fixed{position:fixed;left:0;top:0;width:100%;height:0;z-index:60;pointer-events:none;overflow:visible}
 #pk-layer *,#pk-fixed *{pointer-events:none}
+.pk-host{position:absolute;left:0;top:0;width:100%;overflow:hidden}
 
 /* every scrap arrives late, leaves early and twitches once or twice in between */
 .pk-b,.pk-sq{position:absolute;visibility:hidden;
@@ -33,21 +34,19 @@ html{overflow-x:clip}
 
 /* cut-out letters, word blocks, label tape, keys */
 .pk-b{display:flex;align-items:center;justify-content:center;white-space:pre;line-height:1;transform:rotate(var(--r,0deg));box-shadow:1px 2px 0 rgba(0,0,0,.28)}
-.pk-b--a{background:var(--pk-ink);color:var(--pk-paper);font-family:"Instrument Serif",Georgia,serif}
-.pk-b--b{background:#fff;color:var(--pk-ink);font-family:var(--pk-gothic);box-shadow:inset 0 0 0 2px var(--pk-ink),1px 2px 0 rgba(0,0,0,.28)}
-.pk-b--c{background:var(--pk-grey);color:var(--pk-ink);font-family:Georgia,"Times New Roman",serif;font-weight:700;font-style:italic}
-.pk-b--d{background:var(--pk-ink);color:#fff;font-family:var(--pk-gothic)}
-.pk-b--e{background:#fff;color:var(--pk-ink);font-family:var(--pk-mono);font-weight:700}
-.pk-b--f{background:var(--pk-ink);color:var(--pk-paper);font-family:"Josefin Sans",Arial,sans-serif;font-weight:600}
-.pk-b--g{background:var(--pk-paper);color:var(--pk-ink);font-family:"Instrument Serif",Georgia,serif;font-style:italic}
-.pk-b--r{background:var(--pk-red);color:#fff;font-family:var(--pk-gothic)}
+.pk-b--dk{background:var(--pk-ink);color:var(--pk-paper)}
+.pk-b--lt{background:var(--pk-paper);color:var(--pk-ink)}
+.pk-f1{font-family:"Instrument Serif",Georgia,serif}
+.pk-f2{font-family:var(--pk-gothic)}
+.pk-f3{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-style:italic}
+.pk-f4{font-family:var(--pk-mono);font-weight:700}
+.pk-f5{font-family:"Josefin Sans",Arial,sans-serif;font-weight:600}
+.pk-f6{font-family:"Instrument Serif",Georgia,serif;font-style:italic}
+.pk-f7{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:900}
+.pk-f8{font-family:Georgia,"Times New Roman",serif;font-weight:700}
 .pk-b--word{background:var(--pk-ink);color:#fff;font-family:var(--pk-gothic);text-transform:uppercase;letter-spacing:.02em;justify-content:flex-start;padding-left:.16em}
 .pk-b--word.pk-b--line{background:#fff;color:var(--pk-ink);box-shadow:inset 0 0 0 2px var(--pk-ink),1px 2px 0 rgba(0,0,0,.28)}
 .pk-b--word.pk-b--red{background:var(--pk-red);color:#fff}
-.pk-b--stamp{font-family:var(--pk-gothic);text-transform:uppercase;line-height:1;letter-spacing:.01em;display:flex;align-items:center;justify-content:center;white-space:nowrap;transform:rotate(var(--r,0deg));box-shadow:0 2px 0 rgba(0,0,0,.35)}
-.pk-b--stamp-ink{background:var(--pk-ink);color:var(--pk-paper)}
-.pk-b--stamp-red{background:var(--pk-red);color:#fff}
-.pk-b--stamp-paper{background:var(--pk-paper);color:var(--pk-ink)}
 .pk-b--tape{background:var(--pk-ink);color:var(--pk-paper);font-family:var(--pk-mono);font-weight:700;text-transform:uppercase;letter-spacing:.08em;justify-content:flex-start;padding-left:.5em;box-shadow:none}
 .pk-b--key{background:var(--pk-paper);color:var(--pk-ink);font-family:var(--pk-mono);font-weight:700;text-transform:uppercase;border-radius:2px;box-shadow:inset 0 0 0 1px var(--pk-ink),0 1px 0 var(--pk-ink)}
 
@@ -62,6 +61,12 @@ html{overflow-x:clip}
 .pk-sq--neg .pk-g{-webkit-backdrop-filter:invert(1) grayscale(1) contrast(2.2) sepia(.14);backdrop-filter:invert(1) grayscale(1) contrast(2.2) sepia(.14)}
 .pk-sq--neg .pk-g::before{background:url(../img/pk-speck.png) 0 0/128px 128px;opacity:.28}
 .pk-sq--edge{box-shadow:0 0 0 1px rgba(20,17,16,.5)}
+/* the alternate picture: swapped in whole, or seen through a patch */
+.pk-alt{position:absolute;inset:0;z-index:2;background:var(--pk-paper) 50% 50%/cover no-repeat;pointer-events:none}
+.pk-alt-on{filter:none!important}
+.pk-alt-on::before,.pk-alt-on::after{display:none!important}
+.pk-alt-on .frame__over{z-index:3}
+.pk-sq--win{background-color:var(--pk-paper)}
 /* thin bars, marker strokes, strips of masking tape */
 .pk-bar--ink{background:var(--pk-ink)}
 .pk-bar--paper{background:var(--pk-paper)}
@@ -71,7 +76,7 @@ html{overflow-x:clip}
 .rule.pk-red{background:var(--pk-red);box-shadow:0 1px 0 var(--pk-red),0 -1px 0 var(--pk-red);transition:none}
 /* a section jumps and settles */
 .pk-jolt{animation:pk-jolt .26s steps(4,jump-none) 1}
-@keyframes pk-jolt{0%{transform:translate(16px,-4px) skewX(-2.6deg)}33%{transform:translate(-11px,3px) skewX(1.4deg)}66%{transform:translate(5px,-1px) skewX(-.5deg)}100%{transform:none}}
+@keyframes pk-jolt{0%{transform:translate(16px,-4px) skewX(-2.6deg)}33%{transform:translate(-11px,-2px) skewX(1.4deg)}66%{transform:translate(5px,-1px) skewX(-.5deg)}100%{transform:none}}
 
 /* ---------- a whole section, flipped ---------- */
 .is-punk{

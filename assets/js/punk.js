@@ -18,7 +18,8 @@
   var COPY = '.body, .lede, dd, li, .serve__recipe > p, .hero__sub';
   var PHOTOS = '.arch, .frame__pin, .hero__media, .engraving__media';
   var PHOTO_UNITS = '.hero, .frame, .engraving, .tapestry';
-  var DARK = ['a', 'a', 'd', 'f'], LIGHT = ['b', 'c', 'e', 'g'], wasDark = false;
+  // cut-out faces: [class, size against the original letter]
+  var FACES = [['f1', 0.64], ['f2', 0.76], ['f3', 0.6], ['f4', 0.6], ['f5', 0.58], ['f6', 0.66], ['f7', 0.5], ['f8', 0.6]];
 
   // state of the hit being built
   var H = 1000, host = null, hostFixed = null, useFixed = false, cleanups = [];
@@ -99,19 +100,17 @@
     (useFixed ? hostFixed : host).appendChild(b);
     return b;
   }
-  function letterBox(g, loose) {
-    var size = g.size, w = Math.max(g.w + size * 0.08, size * 0.4), h = size * 0.84;
-    // neighbours mostly alternate between dark and light scraps, so they read as separate cuttings
-    wasDark = Math.random() < 0.78 ? !wasDark : wasDark;
-    var style = g.em && Math.random() < 0.3 ? 'r' : pick(wasDark ? DARK : LIGHT);
-    var b = scrap('pk-b pk-b--' + style, g.x + g.w / 2 - w / 2, g.y + g.h / 2 - h / 2 + rnd(-0.04, 0.04) * size, w, h, timing(loose));
-    b.style.fontSize = (size * (style === 'b' || style === 'd' || style === 'r' ? 0.74 : 0.62)).toFixed(1) + 'px';
+  // scheme: 'dk' pale letters on black scraps, or 'lt' black letters on paper scraps. One per headline.
+  function letterBox(g, loose, scheme) {
+    var size = g.size, w = Math.max(g.w + size * 0.06, size * 0.38), h = size * 0.84, face = pick(FACES);
+    var b = scrap('pk-b pk-b--' + scheme + ' pk-' + face[0], g.x + g.w / 2 - w / 2, g.y + g.h / 2 - h / 2 + rnd(-0.05, 0.05) * size, w, h, timing(loose));
+    b.style.fontSize = (size * face[1]).toFixed(1) + 'px';
     b.style.setProperty('--r', rnd(-5, 5).toFixed(1) + 'deg');
     b.textContent = Math.random() < 0.45 ? g.ch.toUpperCase() : (Math.random() < 0.3 ? g.ch.toLowerCase() : g.ch);
   }
   function wordBox(wd, kind, loose) {
     var pad = wd.size * 0.1, h = kind === 'tape' ? wd.size * 1.5 : Math.max(wd.size * 0.92, 18);
-    var cls = kind === 'tape' ? 'pk-b--tape' : 'pk-b--word' + (kind === 'red' ? ' pk-b--red' : (wd.em || kind === 'line' ? ' pk-b--line' : ''));
+    var cls = kind === 'tape' ? 'pk-b--tape' : 'pk-b--word' + (kind === 'red' ? ' pk-b--red' : (kind === 'line' ? ' pk-b--line' : ''));
     var b = scrap('pk-b ' + cls, wd.x - pad, wd.y + wd.h / 2 - h / 2, wd.w + pad * 2, h, timing(loose));
     b.style.fontSize = (kind === 'tape' ? wd.size * 0.82 : Math.max(wd.size * 0.86, 15)).toFixed(1) + 'px';
     b.style.setProperty('--r', rnd(-1.4, 1.4).toFixed(1) + 'deg');
@@ -129,7 +128,8 @@
     var list = glyphs(el).filter(Boolean);
     if (!list.length) return 0;
     if (share < 1) list = shuffle(list).slice(0, Math.max(2, Math.min(26, Math.round(list.length * share))));
-    list.forEach(function (g) { letterBox(g, loose); });
+    var scheme = Math.random() < 0.65 ? 'dk' : 'lt';
+    list.forEach(function (g) { letterBox(g, loose, scheme); });
     return list.length;
   }
   function blockUp(el, loose, some) {
@@ -154,6 +154,61 @@
     return solid.length;
   }
   function sheets(el) { el.innerHTML = '<i class="pk-g"></i><i class="pk-t"></i>'; return el; }
+
+  /* ---- the other set of pictures: diagrams, packaging, outtakes. Fetched late, used only once they have arrived ---- */
+  var IMG = (document.currentScript && document.currentScript.src || 'assets/js/punk.js').replace(/js\/punk\.js.*$/, 'img/');
+  // solo: false means only inside a full section flip, where the type over the picture changes colour with it
+  var ALT = {
+    hero: { file: 'alt-hero.png', px: 0.3, solo: false }, glasses: { file: 'alt-glasses.webp' }, engraving: { file: 'alt-engraving.png' },
+    bandA: { file: 'alt-band.png' }, liquid: { file: 'alt-liquid.webp' }, laugh: { file: 'alt-laugh.png' }, hello: { file: 'alt-hello.webp' },
+    neat: { file: 'alt-neat.png' }, spritz: { file: 'alt-spritz.webp' }, negroni: { file: 'alt-negroni.png' }, contact: { file: 'alt-contact.webp' }
+  };
+  function fetchAlts() {
+    if (navigator.connection && navigator.connection.saveData) return;
+    var keys = Object.keys(ALT), n = 0;
+    (function next() {
+      if (n >= keys.length) return;
+      var a = ALT[keys[n++]], im = new Image();
+      im.onload = function () { a.w = im.naturalWidth; a.h = im.naturalHeight; a.url = im.src; a.ready = true; next(); };
+      im.onerror = next;
+      im.src = IMG + a.file;
+    })();
+  }
+  function altFor(el) {
+    var img = el.querySelector('img.is-on') || el.querySelector('img');
+    if (!img) return null;
+    var name = ((img.currentSrc || img.src || '').split('/').pop() || '').replace(/\.\w+$/, '');
+    var a = ALT[name.indexOf('table-') === 0 ? 'laugh' : name];
+    return a && a.ready ? a : null;
+  }
+  // the whole picture is replaced for the length of the hit
+  function swap(el, a) {
+    var i = document.createElement('i');
+    i.className = 'pk-alt'; i.setAttribute('aria-hidden', 'true');
+    i.style.backgroundImage = 'url("' + a.url + '")';
+    i.style.backgroundPosition = ((a.px === undefined ? 0.5 : a.px) * 100) + '% 50%';
+    el.appendChild(i); el.classList.add('pk-alt-on');
+    cleanups.push(function () { i.remove(); el.classList.remove('pk-alt-on'); });
+  }
+  function photoAt(cx, cy) {
+    var list = all(PHOTOS);
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i].getBoundingClientRect();
+      if (cx > r.left && cx < r.right && cy > r.top && cy < r.bottom) return list[i];
+    }
+    return null;
+  }
+  // a patch of the page: a window onto the other picture, the photocopier, or the negative
+  function patch(x, y, w, h, unit, extra) {
+    var c = photoAt(x + w / 2, y + h / 2), a = c && altFor(c);
+    if (a && a.solo !== false && Math.random() < 0.5) {
+      var r = c.getBoundingClientRect(), sc = Math.max(r.width / a.w, r.height / a.h), bw = a.w * sc, bh = a.h * sc;
+      var b = scrap('pk-sq pk-sq--win' + extra, x, y, w, h, timing(true));
+      b.style.background = 'url("' + a.url + '") ' + (r.left + (r.width - bw) * (a.px === undefined ? 0.5 : a.px) - x).toFixed(1) + 'px ' + (r.top + (r.height - bh) * 0.5 - y).toFixed(1) + 'px / ' + bw.toFixed(1) + 'px ' + bh.toFixed(1) + 'px no-repeat';
+      return b;
+    }
+    return sheets(scrap('pk-sq pk-sq--' + (c || isPhotoAt(unit, x + w / 2, y + h / 2) ? 'copy' : 'neg') + extra, x, y, w, h, timing(true)));
+  }
   function isPhotoAt(unit, cx, cy) {
     if (unit && unit.matches(PHOTO_UNITS)) return true;
     return all('.arch', unit || document).some(function (a) { var r = a.getBoundingClientRect(); return cx > r.left && cx < r.right && cy > r.top && cy < r.bottom; });
@@ -167,7 +222,7 @@
       var w = cell * Math.round(rnd(1, small ? 5 : 7)), h = Math.random() < 0.55 ? w : cell * Math.round(rnd(1, 4));
       w = Math.min(w, right - left); h = Math.min(h, bottom - top);
       var x = left + Math.floor(rnd(0, right - left - w) / cell) * cell, y = top + Math.floor(rnd(0, bottom - top - h) / cell) * cell;
-      sheets(scrap('pk-sq pk-sq--' + (isPhotoAt(unit, x + w / 2, y + h / 2) ? 'copy' : 'neg') + (Math.random() < 0.35 ? ' pk-sq--edge' : ''), x, y, w, h, timing(true)));
+      patch(x, y, w, h, unit, Math.random() < 0.35 ? ' pk-sq--edge' : '');
     }
     return count;
   }
@@ -205,7 +260,7 @@
     all(HEADS, unit).forEach(function (el) { if (onScreen(el.getBoundingClientRect())) cutUp(el, 1, false); });
     all(SUBS, unit).forEach(function (el) { if (onScreen(el.getBoundingClientRect())) blockUp(el, false); });
     all(LABELS, unit).forEach(function (el) { if (onScreen(el.getBoundingClientRect())) tapeUp(el, false); });
-    all(PHOTOS, unit).forEach(tone);
+    all(PHOTOS, unit).forEach(function (ph) { var a = altFor(ph); if (a && Math.random() < 0.5) swap(ph, a); else tone(ph); });
     unit.style.setProperty('--pk-h', H + 'ms');
     unit.classList.add('is-punk');
     cleanups.push(function () {
@@ -227,7 +282,8 @@
       var el = choose(visible(COPY));
       if (!el) return false;
       var list = shuffle(words(glyphs(el))).slice(0, Math.ceil(rnd(1, 7)));
-      list.forEach(function (wd) { wordBox(wd, pick(['tape', 'tape', 'word', 'line', 'red']), true); });
+      var kind = pick(['tape', 'tape', 'word', 'line', 'red']);
+      list.forEach(function (wd) { wordBox(wd, kind, true); });
       return list.length > 0;
     },
     // a label, a menu link or a button goes to embossed tape or keys
@@ -253,7 +309,7 @@
       var vw = window.innerWidth, vh = window.innerHeight, n = Math.ceil(rnd(1, 7));
       for (var i = 0; i < n; i++) {
         var w = vw * rnd(0.18, 1), x = Math.random() < 0.5 ? 0 : rnd(0, vw - w), y = rnd(70, vh - 20);
-        if (Math.random() < 0.55) sheets(scrap('pk-sq pk-sq--' + (isPhotoAt(null, x + w / 2, y) ? 'copy' : 'neg'), x, y, w, rnd(10, 70), timing(true)));
+        if (Math.random() < 0.55) patch(x, y, w, Math.min(rnd(10, 70), vh - y), null, '');
         else scrap('pk-sq pk-bar pk-bar--' + pick(['ink', 'ink', 'paper', 'red']), x, y, w * rnd(0.3, 1), rnd(3, 18), timing(true));
       }
       return true;
@@ -278,6 +334,8 @@
       var r = el.getBoundingClientRect();
       var area = (Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0)) * Math.min(r.width, window.innerWidth) / (window.innerWidth * window.innerHeight);
       if (area > 0.3) { if (!bigOK()) return false; lastBig = Date.now(); }
+      var a = altFor(el);
+      if (a && a.solo !== false && Math.random() < 0.55) { swap(el, a); return true; }
       tone(el);
       el.classList.add('pk-photo');
       cleanups.push(function () { el.classList.remove('pk-photo'); });
@@ -316,26 +374,8 @@
       lastBig = Date.now();
       var vw = window.innerWidth, vh = window.innerHeight;
       var w = vw * rnd(0.3, 0.72), h = vh * rnd(0.22, 0.5), x = Math.random() < 0.5 ? pick([0, vw - w]) : rnd(0, vw - w), y = rnd(64, vh - h);
-      var s = sheets(scrap('pk-sq pk-sq--' + (isPhotoAt(null, x + w / 2, y + h / 2) ? 'copy' : 'neg') + ' pk-sq--edge', x, y, w, h, timing(true)));
+      var s = patch(x, y, w, h, null, ' pk-sq--edge');
       s.style.setProperty('--r', rnd(-1.2, 1.2).toFixed(1) + 'deg');
-      return true;
-    },
-    // a word off the page, slapped across the screen in block capitals
-    stamp: function () {
-      var pool = [];
-      visible(HEADS + ', ' + SUBS).forEach(function (el) {
-        (el.textContent.match(/[A-Za-z0-9\u00C0-\u017F]{2,}/g) || []).forEach(function (wd) { if (/\d/.test(wd) || (wd.length > 3 && !/^(with|from|that|then|this|they|them|their|what|when|were|have|your|after|before|every|should|which|where|there|into|than)$/i.test(wd))) pool.push(wd); });
-      });
-      if (!pool.length) return false;
-      var text = pick(pool).toUpperCase(), vw = window.innerWidth, vh = window.innerHeight;
-      var w = Math.min(vw * rnd(0.34, 0.8), vw - 24), fs = Math.min(w / (text.length * 0.44 + 0.5), vh * 0.3), h = fs * 0.98;
-      w = fs * (text.length * 0.44 + 0.5);
-      useFixed = true;
-      var b = scrap('pk-b pk-b--stamp pk-b--stamp-' + pick(['ink', 'ink', 'red', 'paper']), rnd(12, Math.max(13, vw - w - 12)), rnd(76, Math.max(77, vh - h - 20)), w, h, timing(true));
-      useFixed = false;
-      b.style.fontSize = fs.toFixed(1) + 'px';
-      b.style.setProperty('--r', rnd(-7, 7).toFixed(1) + 'deg');
-      b.textContent = text;
       return true;
     },
     // the full treatment
@@ -354,7 +394,7 @@
       return true;
     }
   };
-  var BAG = [['cut', 17], ['squares', 15], ['section', 13], ['bars', 12], ['words', 11], ['photo', 11], ['tape', 9], ['stamp', 9], ['slab', 8], ['jolt', 8], ['block', 7], ['strike', 7], ['tapebit', 4], ['rules', 3]];
+  var BAG = [['cut', 17], ['squares', 15], ['section', 13], ['bars', 12], ['words', 11], ['photo', 11], ['tape', 11], ['slab', 8], ['jolt', 8], ['block', 7], ['strike', 7], ['tapebit', 4], ['rules', 3]];
   var TOTAL = BAG.reduce(function (n, m) { return n + m[1]; }, 0);
   function draw() {
     var roll = Math.random() * TOTAL;
@@ -366,9 +406,11 @@
   function hit(force, only) {
     H = rnd(280, 1500);
     host = document.createElement('div'); hostFixed = document.createElement('div'); cleanups = [];
+    // each hit's scraps live in a sheet exactly the size of the page, so nothing can stretch it down or sideways
+    host.className = 'pk-host'; host.style.height = document.documentElement.scrollHeight + 'px';
     layer.appendChild(host); fixedLayer.appendChild(hostFixed);
     var done = [];
-    if (force) { if (MOVES[force](only)) done.push(force); }
+    if (force) { if (MOVES[force] && MOVES[force](only)) done.push(force); }
     else {
       var roll = Math.random(), count = roll < 0.18 ? 1 : roll < 0.48 ? 2 : roll < 0.78 ? 3 : roll < 0.93 ? 4 : 5;
       for (var tries = 0; done.length < count && tries < count + 4; tries++) {
@@ -412,7 +454,8 @@
   window.addEventListener('load', function () {
     if (document.fonts && document.fonts.load) document.fonts.load('400 40px "PK Gothic"');
     setTimeout(loop, 3000);
+    setTimeout(fetchAlts, 4500);
   });
 
-  window.__punk = hit; window.__punkLog = null;   // sandbox hook: __punk('cut' | 'words' | 'tape' | 'block' | 'squares' | 'bars' | 'strike' | 'photo' | 'rules' | 'jolt' | 'tapebit' | 'slab' | 'stamp' | 'section', optionalSectionElement)
+  window.__punk = hit; window.__punkLog = null;   // sandbox hook: __punk('cut' | 'words' | 'tape' | 'block' | 'squares' | 'bars' | 'strike' | 'photo' | 'rules' | 'jolt' | 'tapebit' | 'slab' | 'section', optionalSectionElement)
 })();
