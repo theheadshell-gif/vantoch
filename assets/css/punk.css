@@ -1,0 +1,122 @@
+/* The flip. A second skin that breaks through the polished site for a second at a time.
+   Nothing here changes layout or takes a click: boxes and patches sit in one overlay layer,
+   and a flipped section keeps every word where it was. Driven by punk.js. */
+
+@font-face{font-family:"PK Gothic";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/league-gothic-latin-400-normal.woff2) format("woff2")}
+
+:root{
+  --pk-paper:#f6f3ec;
+  --pk-ink:#141110;
+  --pk-grey:#d8d3c5;
+  --pk-red:#b3122b;
+  --pk-mono:"Courier New",Courier,ui-monospace,monospace;
+  --pk-gothic:"PK Gothic","Arial Narrow",Impact,sans-serif;
+}
+
+/* ---------- the overlay layer ---------- */
+/* a rotated scrap near the edge must never give the page a sideways scroll */
+html{overflow-x:clip}
+#pk-layer{position:absolute;left:0;top:0;width:100%;height:0;z-index:40;pointer-events:none;overflow:visible}
+/* scraps over the menu bar, which does not scroll */
+#pk-fixed{position:fixed;left:0;top:0;width:100%;height:0;z-index:60;pointer-events:none;overflow:visible}
+#pk-layer *,#pk-fixed *{pointer-events:none}
+
+/* every scrap arrives late, leaves early and twitches once or twice in between */
+.pk-b,.pk-sq{position:absolute;visibility:hidden;
+  animation:pk-in 1ms var(--dl,0ms) both,pk-out 1ms var(--do,1000ms) forwards,pk-tw 90ms steps(2,jump-none) var(--dt,400ms) 2}
+@keyframes pk-in{to{visibility:visible}}
+@keyframes pk-out{to{visibility:hidden}}
+@keyframes pk-tw{
+  0%{transform:translate(var(--jx,3px),var(--jy,-2px)) rotate(calc(var(--r,0deg)*-1.5))}
+  100%{transform:translate(0,0) rotate(var(--r,0deg))}
+}
+
+/* cut-out letters, word blocks, label tape, keys */
+.pk-b{display:flex;align-items:center;justify-content:center;white-space:pre;line-height:1;transform:rotate(var(--r,0deg));box-shadow:1px 2px 0 rgba(0,0,0,.28)}
+.pk-b--a{background:var(--pk-ink);color:var(--pk-paper);font-family:"Instrument Serif",Georgia,serif}
+.pk-b--b{background:#fff;color:var(--pk-ink);font-family:var(--pk-gothic);box-shadow:inset 0 0 0 2px var(--pk-ink),1px 2px 0 rgba(0,0,0,.28)}
+.pk-b--c{background:var(--pk-grey);color:var(--pk-ink);font-family:Georgia,"Times New Roman",serif;font-weight:700;font-style:italic}
+.pk-b--d{background:var(--pk-ink);color:#fff;font-family:var(--pk-gothic)}
+.pk-b--e{background:#fff;color:var(--pk-ink);font-family:var(--pk-mono);font-weight:700}
+.pk-b--f{background:var(--pk-ink);color:var(--pk-paper);font-family:"Josefin Sans",Arial,sans-serif;font-weight:600}
+.pk-b--g{background:var(--pk-paper);color:var(--pk-ink);font-family:"Instrument Serif",Georgia,serif;font-style:italic}
+.pk-b--r{background:var(--pk-red);color:#fff;font-family:var(--pk-gothic)}
+.pk-b--word{background:var(--pk-ink);color:#fff;font-family:var(--pk-gothic);text-transform:uppercase;letter-spacing:.02em;justify-content:flex-start;padding-left:.16em}
+.pk-b--word.pk-b--line{background:#fff;color:var(--pk-ink);box-shadow:inset 0 0 0 2px var(--pk-ink),1px 2px 0 rgba(0,0,0,.28)}
+.pk-b--word.pk-b--red{background:var(--pk-red);color:#fff}
+.pk-b--stamp{font-family:var(--pk-gothic);text-transform:uppercase;line-height:1;letter-spacing:.01em;display:flex;align-items:center;justify-content:center;white-space:nowrap;transform:rotate(var(--r,0deg));box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.pk-b--stamp-ink{background:var(--pk-ink);color:var(--pk-paper)}
+.pk-b--stamp-red{background:var(--pk-red);color:#fff}
+.pk-b--stamp-paper{background:var(--pk-paper);color:var(--pk-ink)}
+.pk-b--tape{background:var(--pk-ink);color:var(--pk-paper);font-family:var(--pk-mono);font-weight:700;text-transform:uppercase;letter-spacing:.08em;justify-content:flex-start;padding-left:.5em;box-shadow:none}
+.pk-b--key{background:var(--pk-paper);color:var(--pk-ink);font-family:var(--pk-mono);font-weight:700;text-transform:uppercase;border-radius:2px;box-shadow:inset 0 0 0 1px var(--pk-ink),0 1px 0 var(--pk-ink)}
+
+/* square patches: a piece of the page seen through the other skin */
+.pk-sq>i{position:absolute;inset:0}
+.pk-sq .pk-g::before{content:"";position:absolute;inset:0}
+/* over a photograph: grey, noise, hard threshold, which is what a photocopier does */
+.pk-sq--copy .pk-g{-webkit-backdrop-filter:grayscale(1) brightness(1.8);backdrop-filter:grayscale(1) brightness(1.8)}
+.pk-sq--copy .pk-g::before{background:url(../img/pk-noise.png) 0 0/128px 128px;opacity:.38}
+.pk-sq--copy .pk-t{-webkit-backdrop-filter:contrast(30);backdrop-filter:contrast(30)}
+/* over text: the negative, so dark page and pale type become paper and ink */
+.pk-sq--neg .pk-g{-webkit-backdrop-filter:invert(1) grayscale(1) contrast(2.2) sepia(.14);backdrop-filter:invert(1) grayscale(1) contrast(2.2) sepia(.14)}
+.pk-sq--neg .pk-g::before{background:url(../img/pk-speck.png) 0 0/128px 128px;opacity:.28}
+.pk-sq--edge{box-shadow:0 0 0 1px rgba(20,17,16,.5)}
+/* thin bars, marker strokes, strips of masking tape */
+.pk-bar--ink{background:var(--pk-ink)}
+.pk-bar--paper{background:var(--pk-paper)}
+.pk-bar--red{background:var(--pk-red)}
+.pk-strike{background:var(--pk-red);border-radius:3px;transform:rotate(var(--r,0deg))}
+.pk-tapebit{background:rgba(216,211,197,.9);box-shadow:0 1px 3px rgba(0,0,0,.35);transform:rotate(var(--r,0deg))}
+.rule.pk-red{background:var(--pk-red);box-shadow:0 1px 0 var(--pk-red),0 -1px 0 var(--pk-red);transition:none}
+/* a section jumps and settles */
+.pk-jolt{animation:pk-jolt .26s steps(4,jump-none) 1}
+@keyframes pk-jolt{0%{transform:translate(16px,-4px) skewX(-2.6deg)}33%{transform:translate(-11px,3px) skewX(1.4deg)}66%{transform:translate(5px,-1px) skewX(-.5deg)}100%{transform:none}}
+
+/* ---------- a whole section, flipped ---------- */
+.is-punk{
+  --lacquer:var(--pk-paper);--cream:var(--pk-ink);--cream-90:var(--pk-ink);--cream-70:rgba(20,17,16,.6);
+  --gold:var(--pk-ink);--gold-55:var(--pk-red);--sky:var(--pk-paper);--wall:#8d8a84;
+  --cherry:var(--pk-red);--cherry-dark:var(--pk-red);
+  background-color:var(--pk-paper)!important;color:var(--pk-ink);
+  animation:pk-shake var(--pk-h,1s) steps(1) both;
+  clip-path:polygon(0 7px,4% 2px,9% 9px,13% 3px,19% 8px,24% 0,30% 7px,36% 2px,41% 9px,47% 4px,53% 10px,58% 1px,64% 8px,70% 3px,76% 9px,81% 2px,87% 8px,93% 1px,97% 7px,100% 3px,
+    100% calc(100% - 6px),96% calc(100% - 1px),91% calc(100% - 8px),85% calc(100% - 2px),79% calc(100% - 9px),73% calc(100% - 3px),67% calc(100% - 8px),61% 100%,55% calc(100% - 7px),49% calc(100% - 2px),43% calc(100% - 9px),37% calc(100% - 3px),31% calc(100% - 8px),25% calc(100% - 1px),19% calc(100% - 7px),13% calc(100% - 2px),7% calc(100% - 9px),3% calc(100% - 3px),0 calc(100% - 7px));
+}
+.is-punk *,.pk-snap,.pk-snap *{transition:none!important}
+@keyframes pk-shake{
+  0%{transform:translate(5px,-2px) skewX(-1.2deg)}
+  5%{transform:translate(-4px,1px)}
+  9%{transform:none}
+  47%{transform:translate(2px,0)}
+  51%{transform:none}
+  93%{transform:translate(-3px,1px) skewX(.8deg)}
+  100%{transform:none}
+}
+.is-punk .ink,.is-punk .label--ink{color:var(--pk-ink)}
+.is-punk .rule{background:var(--pk-red);box-shadow:0 1px 0 var(--pk-red),0 -1px 0 var(--pk-red);opacity:1}
+.is-punk a{text-decoration-color:var(--pk-red)}
+
+/* typewritten copy. punk.js pins each block's height and line pitch first, so nothing moves */
+.is-punk .body,.is-punk .lede,.is-punk dd,.is-punk li,.is-punk .serve__recipe,.is-punk .hero__sub{font-family:var(--pk-mono);font-size:.8em;letter-spacing:-.02em;color:var(--pk-ink)}
+.is-punk .lede{font-weight:700}
+.is-punk .serve__recipe li,.is-punk .serve__recipe p{font-size:1em}
+.is-punk .hero__sub{background:var(--pk-paper);box-shadow:0 0 0 10px var(--pk-paper),3px 5px 0 10px rgba(0,0,0,.25);transform:rotate(-.6deg)}
+
+/* photographs through a photocopier: grey, noise, then a hard threshold */
+.is-punk .hero__media,.is-punk .frame__pin,.is-punk .engraving__media,.is-punk .arch,.pk-photo{filter:grayscale(1) brightness(var(--pk-br,1.3)) contrast(30) sepia(.12)}
+.is-punk .hero__media::before,.is-punk .frame__pin::before,.is-punk .engraving__media::before,.is-punk .arch::before,.pk-photo::before{content:"";position:absolute;inset:0;z-index:2;background:url(../img/pk-noise.png) 0 0/128px 128px;opacity:.5;pointer-events:none}
+.is-punk .frame__over,.pk-photo .frame__over{z-index:3}
+.is-punk .hero__media,.hero__media.pk-photo{filter:grayscale(1) brightness(var(--pk-br,2.3)) contrast(30) sepia(.12)}
+.is-punk .engraving__media,.engraving__media.pk-photo{filter:grayscale(1) brightness(var(--pk-br,.92)) contrast(30) sepia(.12)}
+.is-punk .engraving__media::after,.engraving__media.pk-photo::after{display:none}
+.is-punk .arch{transform:rotate(-1.1deg)}
+.is-punk .serve:nth-child(2) .arch{transform:rotate(.9deg)}
+.is-punk .piece img{filter:grayscale(1) contrast(1.7) brightness(1.1)}
+.is-punk.tapestry{background-color:var(--pk-red)!important}
+.is-punk img[src$=".svg"]{filter:invert(1) grayscale(1) contrast(4)!important}
+
+/* buttons become keys */
+.is-punk .btn{background:var(--pk-paper);color:var(--pk-ink);border:2px solid var(--pk-ink);border-radius:5px;box-shadow:3px 3px 0 var(--pk-ink);font-family:var(--pk-mono);font-weight:700}
+
+@media (prefers-reduced-motion:reduce){#pk-layer,#pk-fixed{display:none}}
