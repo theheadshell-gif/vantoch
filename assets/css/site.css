@@ -118,15 +118,17 @@ html:not(.age-ok) body{overflow:hidden}
 .hero__media img{width:100%;height:100%;object-fit:cover;object-position:0 50%;will-change:transform,filter}
 .hero__content{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:clamp(32px,4.4vw,64px)}
 .hero__title .line{display:block}
+.hero__sub{margin-top:clamp(12px,1.5vw,22px);font-family:var(--sans);font-size:clamp(16px,13.6px + .6vw,22px);line-height:1.4;color:var(--cream);max-width:17em;text-wrap:balance}
 .hero__meta{text-align:right;white-space:nowrap}
 .hero__media img{transform:translate3d(0,var(--py,0px),0)}
 .js .hero__media img{filter:blur(14px);scale:1.08;opacity:.6}
-.js .hero__title .line,.js .hero__meta{opacity:0;filter:blur(7px);transform:translateY(10px)}
+.js .hero__title .line,.js .hero__sub,.js .hero__meta{opacity:0;filter:blur(7px);transform:translateY(10px)}
 .is-entered .hero__media img{filter:none;scale:1;opacity:1;transition:filter 2.8s var(--film),scale 3.2s var(--film),opacity 2s var(--film)}
-.is-entered .hero__title .line,.is-entered .hero__meta{opacity:1;filter:none;transform:none;transition:opacity 1.8s var(--film),filter 1.8s var(--film),transform 1.8s var(--film)}
+.is-entered .hero__title .line,.is-entered .hero__sub,.is-entered .hero__meta{opacity:1;filter:none;transform:none;transition:opacity 1.8s var(--film),filter 1.8s var(--film),transform 1.8s var(--film)}
 .is-entered .hero__title .line:nth-child(1){transition-delay:.7s}
 .is-entered .hero__title .line:nth-child(2){transition-delay:1s}
-.is-entered .hero__meta{transition-delay:1.6s}
+.is-entered .hero__sub{transition-delay:1.3s}
+.is-entered .hero__meta{transition-delay:1.7s}
 /* Portrait screens: tagline on the wall above the bottle, never across the label */
 @media (max-aspect-ratio:1/1){
   .hero{align-items:stretch}
@@ -340,7 +342,7 @@ html:not(.age-ok) body{overflow:hidden}
 /* ---------- Reduced motion: simple fades only ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js [data-reveal],.js .stop>:not(.rule),.js .spec__row>:not(.rule),.js .words .w,.js .hero__title .line,.js .hero__meta{filter:none!important;transform:none!important}
+  .js [data-reveal],.js .stop>:not(.rule),.js .spec__row>:not(.rule),.js .words .w,.js .hero__title .line,.js .hero__sub,.js .hero__meta{filter:none!important;transform:none!important}
   .js .hero__media img,.is-entered .hero__media img{filter:none;scale:1;transform:none}
   .js .rule[data-reveal],.js .stop .rule,.js .spec__row .rule{transform:none;transition:none}
   .js .wipe .line>span{filter:none;transform:none;opacity:0;transition:opacity 1.2s}
