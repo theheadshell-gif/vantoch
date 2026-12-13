@@ -126,6 +126,31 @@
     })(el);
   });
 
+  /* ---------- A frame that cycles through photographs ---------- */
+  $$('[data-cycle]').forEach(function (pin) {
+    var imgs = $$('img', pin), i = 0, timer = null;
+    if (imgs.length < 2) return;
+    imgs.forEach(function (im, k) { if (k) im.setAttribute('aria-hidden', 'true'); });
+    if (reduce.matches) return;
+    function load(im) { if (!im.getAttribute('src')) im.src = im.getAttribute('data-src'); }
+    function step() {
+      var n = (i + 1) % imgs.length, next = imgs[n];
+      load(next);
+      if (!next.complete || !next.naturalWidth) return;   // not arrived yet: hold the current one a beat longer
+      imgs[i].classList.remove('is-on'); imgs[i].setAttribute('aria-hidden', 'true');
+      next.classList.add('is-on'); next.removeAttribute('aria-hidden');
+      i = n;
+      load(imgs[(i + 1) % imgs.length]);
+    }
+    // only turns over while it is on screen
+    new IntersectionObserver(function (entries) {
+      var on = entries[0].isIntersecting;
+      if (on) load(imgs[(i + 1) % imgs.length]);
+      if (on && !timer) timer = setInterval(step, 3600);
+      else if (!on && timer) { clearInterval(timer); timer = null; }
+    }, { rootMargin: '200px 0px' }).observe(pin);
+  });
+
   /* ---------- 1878 counts up from 1800 ---------- */
   var year = $('#year');
   var yearText = year.firstElementChild;
@@ -142,7 +167,7 @@
         yearText.textContent = String(Math.round(1800 + 78 * eased));
         if (p < 1) requestAnimationFrame(tick);
       })(performance.now());
-    }, { threshold: 0.25 });
+    }, { threshold: 0.45 });
     ioYear.observe(year);
   }
 
@@ -206,6 +231,7 @@
   var heroImg = $('.hero__media img');
   var hero = $('#hero');
   var engravingImg = $('#engraving-img');
+  var engravingMedia = engravingImg.parentNode;
   var frames = $$('[data-frame]').map(function (f) { return { el: f, img: $('.frame__pin > img', f), parallax: f.hasAttribute('data-parallax'), win: f.hasAttribute('data-window') }; });
   var drifts = $$('[data-drift]').map(function (a) { return { el: a, img: $('img', a) }; });
   var ticking = false;
@@ -239,16 +265,23 @@
     // Hero photograph moves at half speed, so the page slides up over it.
     if (y < hero.offsetHeight) heroImg.style.setProperty('--py', (y * 0.35).toFixed(1) + 'px');
 
-    // Engraving pans left to right by 6% of its width as it crosses the screen.
-    var er = rectOf(engravingImg.parentNode);
+    // Engraving pans left to right by 6% of its width as it crosses the screen. Its window is
+    // shallower than the picture, so the factory also climbs inside it, a little faster than the page:
+    // sky and chimneys on the way in, the yard and the railway by the time it reaches mid-screen.
+    var er = rectOf(engravingMedia);
     if (er.bottom > -200 && er.top < vh + 200) {
       engravingImg.style.setProperty('--px', ((progress(er, vh) - 1) * 5.66).toFixed(3) + '%');
+      var climb = Math.max(0, engravingImg.offsetHeight - er.height);
+      var eq = clamp((vh * 0.92 - er.top) / Math.max(1, vh * 0.47 + er.height), 0, 1);
+      engravingImg.style.setProperty('--ey', (-eq * climb).toFixed(1) + 'px');
+      engravingMedia.style.setProperty('--haze', eq.toFixed(3));
     }
 
-    // 1878 travels a little slower than the page, so the archive wall slides up over its lower edge.
+    // 1878 starts low and climbs faster than the page, arriving under the factory as if shouldering it up.
     var yr = rectOf(year);
-    if (yr.bottom > -300 && yr.top < vh + 300) {
-      year.style.setProperty('--yy', (progress(yr, vh) * yr.height * 0.2).toFixed(1) + 'px');
+    if (yr.bottom > -300 && yr.top < vh + 500) {
+      var yt = clamp((vh - yr.top) / Math.min(vh * 0.62, yr.height * 1.8), 0, 1);   // settles sooner where the numeral is small, so it never sits on the note beneath it
+      year.style.setProperty('--yy', (Math.pow(1 - yt, 1.6) * (yr.height * 0.42 + 40)).toFixed(1) + 'px');
     }
 
     // Tapestry rows drift at different speeds and directions.
@@ -272,7 +305,7 @@
         // shows its foot on the way in and its head on the way out, every part in between
         var travel = Math.max(0, f.img.offsetHeight - r.height);
         var q = clamp((vh - r.height - r.top) / Math.max(1, vh - r.height), 0, 1);
-        f.img.style.setProperty('--fy', (-(1 - q) * travel).toFixed(1) + 'px');
+        f.img.parentNode.style.setProperty('--fy', (-(1 - q) * travel).toFixed(1) + 'px');
         return;
       }
       var p = progress(r, vh);

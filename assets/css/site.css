@@ -5,8 +5,8 @@
 @font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/instrument-serif-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/instrument-serif-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/instrument-serif-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Oswald";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/oswald-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Oswald";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/oswald-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Josefin Sans";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/josefin-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Josefin Sans";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/josefin-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Work Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/work-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Work Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/work-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
@@ -28,7 +28,7 @@
   --s-l:clamp(72px,8.4vw,120px);
   --s-m:clamp(48px,5.6vw,80px);
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
-  --cond:"Oswald","Arial Narrow",Arial,sans-serif;
+  --cond:"Josefin Sans","Century Gothic",Arial,sans-serif;
   --sans:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --film:cubic-bezier(.22,.61,.36,1);
   --blur:9px;
@@ -54,7 +54,7 @@ em{font-style:italic}
 .skip:focus{left:8px}
 
 /* ---------- Type ---------- */
-.label{font-family:var(--cond);font-weight:500;font-size:clamp(12.5px,12px + .15vw,14px);line-height:1.7;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.label{font-family:var(--cond);font-weight:600;font-size:clamp(12.5px,12px + .15vw,14px);line-height:1.7;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .label--cream,.cream{color:var(--cream)}
 .label--ink{color:var(--lacquer)}
 .label--muted{color:var(--cream-70)}
@@ -75,7 +75,7 @@ em{font-style:italic}
 .rule{display:block;height:1px;background:var(--gold-55);transform-origin:left center}
 
 /* ---------- Buttons ---------- */
-.btn{font-family:var(--cond);font-weight:500;font-size:14px;line-height:24px;letter-spacing:.16em;text-transform:uppercase;height:56px;min-width:176px;padding:0 24px;border:1px solid var(--cream);border-radius:0;cursor:pointer;transition:background .5s var(--film),color .5s var(--film)}
+.btn{font-family:var(--cond);font-weight:600;font-size:14px;line-height:24px;letter-spacing:.16em;text-transform:uppercase;height:56px;min-width:176px;padding:3px 24px 0;border:1px solid var(--cream);border-radius:0;cursor:pointer;transition:background .5s var(--film),color .5s var(--film)}
 .btn--solid{background:var(--cream);color:var(--lacquer)}
 .btn--solid:hover{background:transparent;color:var(--cream)}
 .btn--line{background:transparent;color:var(--cream)}
@@ -100,10 +100,10 @@ html:not(.age-ok) body{overflow:hidden}
 .nav__logo{display:block;margin-right:auto;transform-origin:left center;transition:transform .8s var(--film)}
 .nav__logo img{width:clamp(68px,6.67vw,96px);height:auto}
 .nav__links{display:flex;gap:clamp(16px,2.2vw,32px)}
-.nav__links a,.nav__cta,.nav__menu{font-family:var(--cond);font-weight:500;font-size:14px;line-height:24px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);text-decoration:none;white-space:nowrap}
+.nav__links a,.nav__cta,.nav__menu{font-family:var(--cond);font-weight:600;font-size:14px;line-height:24px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);text-decoration:none;white-space:nowrap}
 .nav__links a{transition:color .6s var(--film)}
 .nav__links a:hover,.nav__links a.is-active{color:var(--cherry)}
-.nav__cta{display:flex;align-items:center;justify-content:center;height:48px;padding:0 clamp(16px,2vw,28px);border:1px solid var(--cream);transition:background .5s var(--film),color .5s var(--film)}
+.nav__cta{display:flex;align-items:center;justify-content:center;height:48px;padding:3px clamp(16px,2vw,28px) 0;border:1px solid var(--cream);transition:background .5s var(--film),color .5s var(--film)}
 .nav__cta:hover{background:var(--cream);color:var(--lacquer)}
 .nav__menu{display:none;background:none;border:0;padding:12px 0;cursor:pointer}
 .nav.is-stuck{background:var(--lacquer);padding-top:8px;padding-bottom:8px}
@@ -141,14 +141,18 @@ html:not(.age-ok) body{overflow:hidden}
 /* ---------- Story: engraving ---------- */
 .story{position:relative;background:var(--lacquer)}
 .engraving{position:relative;background:var(--sky);overflow:hidden}
-.engraving__media{aspect-ratio:2/1;overflow:hidden}
-.engraving__media img{width:106%;max-width:none;height:100%;object-fit:cover;transform:translate3d(var(--px,-2.83%),0,0);will-change:transform}
+/* a shallow window on the factory: the engraving is taller than the window and climbs inside it as the page moves */
+.engraving__media{position:relative;height:min(37.5vw,60svh);overflow:hidden}
+.engraving__media img{width:106%;max-width:none;height:auto;aspect-ratio:2/1;object-fit:cover;transform:translate3d(var(--px,-2.83%),var(--ey,0px),0);will-change:transform}
+/* sky haze: keeps the headline on clear sky while the rooftops rise behind it */
+.engraving__media::after{content:"";position:absolute;inset:0 0 auto 0;height:58%;background:linear-gradient(to bottom,var(--sky) 0%,var(--sky) 50%,transparent 100%);opacity:var(--haze,0);pointer-events:none}
 .engraving__text{position:absolute;inset:0 0 auto 0;padding-top:clamp(24px,3.33vw,48px)}
-.engraving__text h2{margin-top:8px}
+.engraving__text h2{margin-top:8px;font-size:clamp(46px,7.4vw,112px);line-height:.93;white-space:nowrap;text-wrap:nowrap}
 
 /* ---------- Story: 1878 ---------- */
 .founded{position:relative;display:grid;grid-template-columns:2fr 1fr;column-gap:var(--gap);align-items:end;padding-top:clamp(20px,2.4vw,34px);z-index:1}
-.founded__year{transform:translate3d(0,var(--yy,0px),0);will-change:transform;font-family:var(--serif);font-size:min(36.1vw,520px);line-height:.846;letter-spacing:-.04em;margin-left:-.027em;white-space:nowrap;font-variant-numeric:lining-nums}
+.founded__year{font-family:var(--serif);font-size:min(36.1vw,520px);line-height:.846;letter-spacing:-.04em;margin-left:-.027em;white-space:nowrap;font-variant-numeric:lining-nums}
+.founded__year>span{display:inline-block;transform:translate3d(0,var(--yy,0px),0);will-change:transform}
 .founded__note{text-transform:none}
 /* the first chapter of the story sits beside the date, its last line on the numeral's baseline */
 .founded__story{padding-bottom:clamp(14px,4.3vw,62px);min-width:0}
@@ -295,6 +299,9 @@ html:not(.age-ok) body{overflow:hidden}
 /* photographs rack into focus as they arrive, and fall soft again once they have gone */
 .js [data-focus]>img{filter:blur(var(--blur));scale:1.05;opacity:.7;transition:filter 2.4s var(--film),scale 2.8s var(--film),opacity 2s var(--film)}
 .js [data-focus].is-sharp>img{filter:none;scale:1;opacity:1}
+/* a frame that cycles: the next photograph fades in over the last, which leaves only once it is covered */
+.frame--window .frame__pin[data-cycle]>img.is-on{z-index:1}
+.frame--window .frame__pin[data-cycle]>img:not(.is-on){opacity:0;transition:opacity 0s 2s,filter 2.4s var(--film),scale 2.8s var(--film)}
 .serve:hover .arch.is-sharp>img,.serve:focus-visible .arch.is-sharp>img{scale:1.03}
 @media (max-width:699px){:root{--blur:6px}}
 
@@ -328,7 +335,10 @@ html:not(.age-ok) body{overflow:hidden}
 }
 @media (max-width:699px){
   .engraving__text{position:static;padding-top:28px;padding-bottom:32px}
-  .engraving__media{aspect-ratio:3/2}
+  .engraving__text h2{font-size:clamp(38px,12vw,60px);white-space:normal;text-wrap:balance}
+  .engraving__media{height:auto;aspect-ratio:3/2}
+  .engraving__media img{height:100%;aspect-ratio:auto}
+  .engraving__media::after{display:none}
   .founded{grid-template-columns:1fr;row-gap:28px}
   .founded__story{padding-bottom:0}
   .stops{grid-template-columns:1fr;gap:44px}
@@ -348,13 +358,14 @@ html:not(.age-ok) body{overflow:hidden}
   .js .wipe .line>span{filter:none;transform:none;opacity:0;transition:opacity 1.2s}
   .js .wipe.in .line>span{opacity:1}
   .js [data-focus]>img{filter:none;scale:1;transition:opacity 1.2s}
-  .engraving__media img{width:100%;transform:none}
+  .engraving__media img{width:100%;height:100%;aspect-ratio:auto;object-position:50% 0;transform:none}
   .frame__pin>img,.arch>img{transform:none;width:100%}
   .frame--parallax .frame__pin>img{position:static;height:100%}
   .frame--window .frame__pin>img{position:static;height:100%;min-height:0}
+  .frame--window .frame__pin[data-cycle]>img:not(.is-on){display:none}
   .serve:hover .arch>img{scale:1!important}
   .piece{filter:none!important;transform:none!important}
-  .founded__year{transform:none}
+  .founded__year>span{transform:none}
   .gate{transition:none}
 }
 
