@@ -350,7 +350,7 @@ html:not(.age-ok) body{overflow:hidden}
 @media (max-width:699px){
   .engraving__text{position:static;padding-top:28px;padding-bottom:32px}
   .frame--liquid .frame__over{background:linear-gradient(to top,rgb(15 8 9/.6),rgb(15 8 9/0) 58%)}
-  .float__box{--below:calc(var(--s)*.5)}
+  .float__box{--below:64px}
   .engraving__text h2{font-size:clamp(38px,12vw,60px);white-space:normal;text-wrap:balance}
   .engraving__media{height:auto;aspect-ratio:3/2}
   .engraving__media img{height:100%;aspect-ratio:auto}
